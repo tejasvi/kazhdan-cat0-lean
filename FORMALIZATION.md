@@ -8,12 +8,15 @@ This file is the detailed inventory of the Lean formalization of the paper "A re
 - The Lean project is the folder `lean/`; see `README.md` for build and verification. Paths below are relative to `lean/`.
 
 ## 1. Summary
-- **81** paper statements are encoded in Lean, as `def stmt_X : Prop` in `PaperIII/Statements/`. Each was audited for faithfulness against the paper.
-- **78** of them are proved.
+- **94** paper statements are encoded in Lean, as `def stmt_X : Prop` in `PaperIII/Statements/`. Each was audited for faithfulness against the paper.
+- **91** of them are proved.
   - The remaining **3** are the unconditional forms of Theorem 3.5 (A), Theorem 3.8 (B) and Corollary 3.10 (C).
-  - These rest on deep published theorems, so they are proved in hypothesis-relative form instead: `stmt_thmA_rel`, `stmt_thmB_rel` and `stmt_corC_rel`, all among the 78.
+  - These rest on deep published theorems, so they are proved in hypothesis-relative form instead: `stmt_thmA_rel`, `stmt_thmB_rel` and `stmt_corC_rel`, all among the 91.
 - **Axioms.** Every theorem depends only on the standard axioms `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry`, no `axiom` and no `native_decide`.
-- **Internal lemmas.** Lemma 3.4 (`ThmA.lemma_nilpotent`), Prop 3.7 for 𝒞_n (`Sec3.prop_uniform`), Lemma 7.2 (`AuxFFProof.degree_lemma_i`, `degree_lemma_ii`) and Lemma 7.3 (`AuxFFProof.coarse_lift`, `finite_lifts`) are proved as lemmas inside the proofs of Thms 3.5, 3.8 and 7.1. They are not among the 81 statements, and their axioms are checked by `audit/check_all.sh`.
+- **Internal lemmas.** Lemma 3.4 (`ThmA.lemma_nilpotent`), Prop 3.7 for 𝒞_n (`Sec3.prop_uniform`), Lemma 7.2 (`AuxFFProof.degree_lemma_i`, `degree_lemma_ii`) and Lemma 7.3 (`AuxFFProof.coarse_lift`, `finite_lifts`) are proved as lemmas inside the proofs of Thms 3.5, 3.8 and 7.1. They are not among the 94 statements, and their axioms are checked by `audit/check_all.sh`.
+- **New in version 3: §3.8 (Theorem 3.13 = Theorem A′ to Corollary 3.19).** These 13 statements are proved relative to named hypotheses: the inputs (S1)–(S6) of the preprints [OpenAIper, OpenAIrf], Lemma 3.17 (`H_STV`), Lemma 3.3 (`H_Helly`), and, for property (T) of Δ₂ only, `H_PropT_finiteIndex` (BHV08 Thm 1.7.1). Corollary 3.19 also uses the existing `H_LytchakUltralimit`, `H_MimuraSako` and `H_Lubotzky`.
+  - **The Lean code does not construct the algebra R of [OpenAIper, OpenAIrf].** Apart from the instance below, the §3.8 statements quantify over every algebra satisfying the stated inputs, or, for the general forms of Thm 3.8 and Cor 3.10, over every finitely generated group with the fixed-point property. The instance for the preprints' algebra (`stmt_thmAprime_inst_rel`) holds conditionally on the closed existential hypothesis `H_P1P2_exists`, which states that such an algebra exists.
+  - Remark 3.21 (every prime) is not formalised.
 - **Published inputs.** Deep published theorems enter only as **named, cited hypotheses** (`def H_X : Prop`), never as axioms. One of them, `H_VB` (Prop 4.1: the vector building is a Hadamard space), is itself **proved** in Lean (`H_VB_holds`).
 
 ## 2. What is formalized, by category
@@ -61,8 +64,16 @@ This file is the detailed inventory of the Lean formalization of the paper "A re
 | Thm 6.5, SL_N and Sp_2N | `thm_allff_SL_rel`, `thm_allff_Sp_rel`; H_VB-free forms `thm_allff_SL_of`, `thm_allff_Sp_of` | RR, LatticeT, Lubotzky |
 | Thm 7.1, including Lemma 7.3 and Lemma 7.2 (part (i) in its final form d² ≥ ℓL²/4) | `thm_coarse_rel`; H_VB-free form `thm_coarse_of` | RR |
 | Cor 7.5 | `cor_dls_rel` / `cor_dls_of` | LMR00, SuperExp |
+| Thm 3.13 (A′), all conclusions except (T) for Δ₂ | `Aprime.thmAprime_rel` | (S1)–(S6), STV, Helly |
+| Thm 3.13, (T) for Δ₂ | `thmAprime_T_rel` | (S5), PropT_finiteIndex |
+| Thm 3.13, complete | `thmAprime_full_rel` | (S1)–(S6), STV, Helly, PropT_finiteIndex |
+| Thm 3.13 for the algebra of [OpenAIper, OpenAIrf] | `thmAprime_inst_rel` | P1P2_exists, (S6), STV, Helly |
+| Lemmas 3.14–3.16, Prop 3.18 | `lem_phase`, `lem_cycle`, `lem_walks`, `prop_fpindex` | subsets of (S1)–(S6) and STV (see §4) |
+| Cor 3.19 (B′, C′, expanders) | `thmBprime_rel`, `corCprime_rel`, `corQd_rel`; general forms `thmB_gen`, `corC_gen` | the Thm 3.13 hypotheses, Lytchak (dimension bound), Mimura–Sako, Lubotzky |
 
 ## 2c. Not formalised
+- Remark 3.21 (every prime), and Remark 3.20.
+- Lemma 3.17 and input (S6) of §3.8 are not proved in Lean; they enter as the named hypotheses `H_STV` and `H_P2_kernel`.
 - Thm 5.3(b) (Alexandrov embedding);
 - Thm 5.10 (Markov type);
 - Cor 6.8 (AG codes / Garcia–Stichtenoth tower);
@@ -90,11 +101,20 @@ Each is a `def H_X : Prop` in `PaperIII/Hypotheses/`, whose docstring gives the 
 |---|---|---|---|
 | `H_GS` | Golod–Shafarevich (paper Thm 3.1) | Thm A (3.5). Thm B and Cor C use it only for their existence conjunct `stmt_thmA`. | – |
 | `H_EJZ` | Ershov–Jaikin-Zapirain, (T) for G(K_d, F_p) (paper Thm 3.2) | as `H_GS` | – |
-| `H_Helly` | the paper's Lemma 3.3, which the paper deduces from the topological Helly theorem of Kleiner and Caprace–Lytchak; its proof is not formalised | as `H_GS` | – |
-| `H_LytchakUltralimit` | Lytchak05 Lemma 11.1, as quoted in CL10 §2.1 | Thm B(i), through Prop 3.7 for 𝒞_n. The proof uses **only its dimension bound**; the CAT(0) of the ultralimit comes from the proved `Sec3.ultralimit_isCAT0`. | – |
-| `H_MimuraSako` | Mimura–Sako | Cor C, first clause | – |
+| `H_P2_basis` (S1) | [OpenAIrf, Prop. 2.2 and (2.3)]: word basis, grading by length, finite truncations | §3.8: Lemmas 3.14–3.16, Prop 3.18, Thm 3.13, Cor 3.19 | the presentation clause |
+| `H_P2_phase` (S2) | [OpenAIrf, Lemma 2.3, Cor. 2.4]: phases modulo arbitrarily large odd L | §3.8: Thm 3.13, Cor 3.19. Lemmas 3.14 and 3.15 assume the phase data of one odd L (`IsPhase`) directly | – |
+| `H_P2_central` (S3) | [OpenAIrf, Prop. 7.1(ii)]: J_r central for r ≥ 6 | §3.8: Lemma 3.15, Thm 3.13, Cor 3.19 | – |
+| `H_P2_finite` (S4) | [OpenAIrf, Prop. 8.1]: St_12(R/R_{≥d}) finite and separating | §3.8: Prop 3.18, Thm 3.13, Cor 3.19 | – |
+| `H_P1P2_group` (S5) | [OpenAIper, Thm 1.1, Cor. 1.2], [OpenAIrf, §8] | §3.8: Lemma 3.15, Prop 3.18, Thm 3.13, Cor 3.19 | – |
+| `H_P2_kernel` (S6) | [OpenAIrf, proof of Lemma 6.3] (a consequence of the Steinberg presentation) | §3.8: Prop 3.18, Thm 3.13, Cor 3.19 (B′, C′) | – |
+| `H_STV` | Lemma 3.17 of the paper (Stein–Tits–Vaserstein; [Tits76], [VZ20, Lemma 1]); the paper's own proof is not formalised | §3.8: Prop 3.18, Thm 3.13, Cor 3.19 (B′, C′) | – |
+| `H_PropT_finiteIndex` | BHV08 Thm 1.7.1: property (T) passes to subgroups of finite index | only property (T) of Δ₂ (`thmAprime_T_rel`, `thmAprime_full_rel`) | – |
+| `H_P1P2_exists` | existence of an algebra with (S1)–(S5), i.e. the algebra of [OpenAIper, Thm 3.7] = [OpenAIrf, Prop. 2.1] | only `thmAprime_inst_rel` | – |
+| `H_Helly` | the paper's Lemma 3.3, which the paper deduces from the topological Helly theorem of Kleiner and Caprace–Lytchak; its proof is not formalised | as `H_GS`; §3.8: Thm 3.13 and Cor 3.19 (B′, C′), through `Sec3.fixedPointProperty_of_ii` | – |
+| `H_LytchakUltralimit` | Lytchak05 Lemma 11.1, as quoted in CL10 §2.1 | Thm B(i), through Prop 3.7 for 𝒞_n. The proof uses **only its dimension bound**; the CAT(0) of the ultralimit comes from the proved `Sec3.ultralimit_isCAT0`. §3.8: Cor 3.19 (B′), through `thmB_gen`, in the same way. | – |
+| `H_MimuraSako` | Mimura–Sako | Cor C, first clause; §3.8: Cor 3.19 (C′), through `corC_gen` | – |
 | `H_EJZ_EL` | EJZ10 Thm 1.1: (T) for EL_n(R), n ≥ 3, R finitely generated | expansion parts of Cors 6.3, 6.21 | Cor 6.2 expansion; Cor 7.5 |
-| `H_Lubotzky` | Lubotzky94 Prop 3.3.1: (T) implies expanders | expansion parts of Cors 6.3, 6.21; Thm 6.5 (SL_N, Sp_2N) | Cor 6.2 expansion; Cor 7.5 |
+| `H_Lubotzky` | Lubotzky94 Prop 3.3.1: (T) implies expanders | expansion parts of Cors 6.3, 6.21; Thm 6.5 (SL_N, Sp_2N); §3.8: Cor 3.19 (expanders, `corQd_rel`) | Cor 6.2 expansion; Cor 7.5 |
 | `H_SuperExp` | de la Salle19 Thm 1.4 + Lafforgue08 | Cor 6.2 expansion (expansion and super-expansion); Cor 7.5 (super-expansion, and the expander clause for the diameter bound) | – |
 | `H_LatticeT` | (T) for the lattices 𝒢(O_S): lattice property from Harder69 and Margulis91 Ch. I (cited, not quoted) and BP89 §0.6 (quoted); (T) from BHV08 Thms 1.4.15, 1.5.3, 1.7.1 and Prop 1.7.8 (quoted) | Thm 6.5 | – |
 | `H_RR` | Riemann–Roch dimension counts, with the finiteness of zeros and poles and the product formula (Stichtenoth; cited, not quoted) | Thm 6.5; Thm 7.1, including Lemmas 7.2 and 7.3 | – |
@@ -117,98 +137,112 @@ Each is a `def H_X : Prop` in `PaperIII/Hypotheses/`, whose docstring gives the 
 - Cor 6.22: virtual nilpotency.
 
 ## 4. Statement key
-For each statement: the paper item, its main.tex lines , the Lean statement, the Lean theorem proving it, and the file. Statements with "relative to" carry named hypotheses as formal arguments. Which of these the proof actually uses is in §2b and §3. `H_VB` is discharged everywhere by `H_VB_holds`; the H_VB-free forms are in `Proofs/Unconditional.lean`.
+For each statement: the paper item, its main.tex lines (in the version 3 source of the paper), the Lean statement, the Lean theorem proving it, and the file. Statements with "relative to" carry named hypotheses as formal arguments. Which of these the proof actually uses is in §2b and §3. `H_VB` is discharged everywhere by `H_VB_holds`; the H_VB-free forms are in `Proofs/Unconditional.lean`. Line numbers quoted in Lean docstrings refer to the version 2 source in the files of version 2, and to the version 3 source in the §3.8 files.
 
 | Paper item | main.tex | Lean statement | Lean theorem | File (`PaperIII/Proofs/`) | Status |
 |---|---|---|---|---|---|
-| Lemma 2.1(i) | 206–207 | `stmt_lem_poincare_basic_i` | `PaperIII.lem_poincare_basic_i` | `Flags/Poincare.lean` | proved |
-| Lemma 2.1(ii) | 208 | `stmt_lem_poincare_basic_ii` | `PaperIII.lem_poincare_basic_ii` | `Flags/Poincare.lean` | proved |
-| Theorem 3.5 (A) | 307–312 | `stmt_thmA` | `—` | `—` | not proved (by design: unconditional form of a theorem resting on deep published results) |
-| Theorem 3.8 (B) | 367–374 | `stmt_thmB` | `—` | `—` | not proved (by design: unconditional form of a theorem resting on deep published results) |
-| Corollary 3.10 (C) | 387–389 | `stmt_corC` | `—` | `—` | not proved (by design: unconditional form of a theorem resting on deep published results) |
-| Common adapted frame | 440 | `stmt_vb_commonFrame` | `PaperIII.vb_commonFrame` | `Flags/CommonFrame.lean` | proved |
-| `GL(V)` acts isometrically by transport of frames | 434 | `stmt_vb_glIsometric` | `PaperIII.vb_glIsometric` | `Flags/Transport.lean` | proved |
-| Level points | 440 | `stmt_vb_levelPoint` | `PaperIII.vb_levelPoint` | `Flags/Level.lean` | proved |
-| Lemma 4.2(i) | 444 | `stmt_lem_dist_i` | `PaperIII.lem_dist_i` | `Flags/FrameBasic.lean` | proved |
-| Lemma 4.2(i), jump form | 444 | `stmt_lem_dist_i_jumps` | `PaperIII.lem_dist_i_jumps` | `Flags/Jumps.lean` | proved |
-| Lemma 4.2(ii) | 445–449 | `stmt_lem_dist_ii` | `PaperIII.lem_dist_ii` | `Flags/Level.lean` | proved |
-| Corollary 4.3(i) | 463 | `stmt_cor_grass_i` | `PaperIII.cor_grass_i` | `Flags/Grass.lean` | proved |
-| Corollary 4.3(ii) | 464 | `stmt_cor_grass_ii` | `PaperIII.cor_grass_ii` | `Flags/Grass.lean` | proved |
-| Corollary 4.3(iii) | 465 | `stmt_cor_grass_iii` | `PaperIII.cor_grass_iii` | `Flags/Grass.lean` | proved |
-| Corollary 4.3(iv) | 466 | `stmt_cor_grass_iv` | `PaperIII.cor_grass_iv` | `Flags/Grass.lean` | proved |
-| Corollary 4.3(v) | 467 | `stmt_cor_grass_v` | `PaperIII.cor_grass_v` | `Flags/Grass.lean` | proved |
-| Proposition 4.4 | 478–483 | `stmt_prop_cocycle` | `PaperIII.prop_cocycle` | `Flags/Cocycle.lean` | proved |
-| Proposition 4.4, abelian case | 483 | `stmt_prop_cocycle_abelian` | `PaperIII.prop_cocycle_abelian` | `Flags/Cocycle.lean` | proved |
-| Lemma 4.5 | 490–492 | `stmt_lem_shift` | `PaperIII.lem_shift` | `Flags/Grass.lean` | proved |
-| Theorem 5.3(c) | 528 | `stmt_thmD_c` | `PaperIII.thmD_c` | `Codes/ThmD.lean` | proved |
-| Lemma 5.4 | 534 | `stmt_lem_bilinear` | `PaperIII.lem_bilinear` | `Codes/Bilinear.lean` | proved |
-| Lemma 5.5 | 546–547 | `stmt_lem_ranktail` | `PaperIII.lem_ranktail` | `Algebra/RankTail.lean` | proved |
-| Lemma 5.9 | 605–607 | `stmt_lem_bulge` | `PaperIII.lem_bulge` | `Codes/Bulge.lean` | proved |
-| Min-sum identity (proof of Thm 6.1) | 747 | `stmt_identity_minsum` | `PaperIII.identity_minsum` | `Flags/MinSum.lean` | proved |
-| Theorem 6.1 | 731–735 | `stmt_thm_shiftflag` | `PaperIII.thm_shiftflag` | `Algebra/ThmShiftflag.lean` | proved |
-| Corollary 6.2, bound | 758–762 | `stmt_cor_ff_bound` | `PaperIII.cor_ff_bound` | `Algebra/CorFF.lean` | proved |
-| Corollary 6.3, bound | 772–776 | `stmt_cor_ur_bound` | `PaperIII.cor_ur_bound` | `Algebra/CorUR.lean` | proved |
-| Corollary 6.4 | 786–794 | `stmt_cor_ur2` | `PaperIII.cor_ur2` | `Algebra/CorUR2.lean` | proved |
-| Lemma 6.6 | 833–839 | `stmt_lem_qcube` | `PaperIII.lem_qcube` | `Codes/QCube.lean` | proved |
-| Theorem 6.7 | 846–848 | `stmt_thm_schur` | `PaperIII.thm_schur` | `Codes/Schur.lean` | proved |
-| Corollary 6.9 | 867–868 | `stmt_cor_product` | `PaperIII.cor_product` | `Codes/CorProduct.lean` | proved |
-| Proposition 6.10 | 877–878 | `stmt_prop_bch` | `PaperIII.prop_bch` | `Codes/BCH.lean` | proved |
-| Theorem 6.11(b) | 891–894 | `stmt_thm_dichotomy_b` | `PaperIII.thm_dichotomy_b` | `Codes/DichotomyB.lean` | proved |
-| Proposition 6.12 | 906–908 | `stmt_prop_pinch` | `PaperIII.prop_pinch` | `Flags/Pinch.lean` | proved |
-| Theorem 6.14(i) | 933 | `stmt_thm_distortion_i` | `PaperIII.thm_distortion_i` | `Flags/Dist5.lean` | proved |
-| Theorem 6.16(a) | 974 | `stmt_thm_bridge_a` | `PaperIII.thm_bridge_a` | `Flags/Bridge5.lean` | proved |
-| Theorem 6.19 | 1018–1027 | `stmt_thm_polygrowth` | `PaperIII.thm_polygrowth` | `Algebra/ThmPolygrowth.lean` | proved |
-| Lemma 6.20 | 1031–1032 | `stmt_lem_pigeonhole` | `PaperIII.lem_pigeonhole` | `Algebra/Pigeonhole.lean` | proved |
-| Corollary 6.21, bound | 1062–1066 | `stmt_cor_polyring_bound` | `PaperIII.cor_polyring_bound` | `Algebra/CorPolyring.lean` | proved |
-| Corollary 6.23, first assertion | 1089–1092 | `stmt_cor_subexp_i` | `PaperIII.cor_subexp_i` | `Algebra/CorSubexp.lean` | proved |
-| Proposition 6.24 | 1107–1108 | `stmt_prop_maps_orbits` | `PaperIII.prop_maps_orbits` | `Flags/MapsOrbits.lean` | proved |
-| Lemma 6.25 | 1121–1122 | `stmt_lem_updown` | `PaperIII.lem_updown` | `Flags/UpDown.lean` | proved |
-| Lemma 6.26 | 1129–1130 | `stmt_lem_powers` | `PaperIII.lem_powers` | `Flags/Powers.lean` | proved |
-| Theorem 6.27 | 1137–1138 | `stmt_thm_barrier` | `PaperIII.thm_barrier` | `Flags/Powers.lean` | proved |
-| Corollary 6.28 | 1145–1149 | `stmt_cor_barrier` | `PaperIII.cor_barrier` | `Flags/Triangle.lean` | proved |
-| Finitely many ideals of each degree | 1207 | `stmt_OS_finite_ideals` | `PaperIII.OS_finite_ideals` | `Algebra/AuxFF.lean` | proved |
-| `O_S/𝔞` is finite-dimensional over `F_q` | 803 | `stmt_OS_quot_findim` | `PaperIII.OS_quot_findim` | `Algebra/AuxFF.lean` | proved |
-| Zero divisors of elements of an ideal | 813 | `stmt_OS_ideal_zero_divisor` | `PaperIII.OS_ideal_zero_divisor` | `Algebra/AuxFFZeroDiv.lean` | proved |
-| Lemma 2.2 | 249–251 | `stmt_lem_IN` | `PaperIII.lem_IN` | `CAT0/LemIN.lean` | proved |
-| Theorem 5.13 | 656–661 | `stmt_thm_F` | `PaperIII.thm_F` | `Bplus/ThmF.lean` | proved |
-| Lemma 5.14 | 668–673 | `stmt_lem_cones` | `PaperIII.lem_cones` | `Bplus/Assembly.lean` | proved |
-| Lemma 5.15 | 680–682 | `stmt_lem_tangentcone` | `PaperIII.lem_tangentcone` | `CAT0/TangentCone.lean` | proved |
-| Lemma 5.16 | 690–692 | `stmt_lem_centring` | `PaperIII.lem_centring` | `Bplus/Assembly.lean` | proved |
-| Theorem 6.16(b) relative to VB | 975 | `stmt_thm_bridge_b_rel` | `PaperIII.thm_bridge_b_rel` | `Bplus/Assembly.lean` | proved relative to H_VB |
-| Barycentres | 225–229 | `stmt_bary` | `PaperIII.bary` | `Bplus/Assembly.lean` | proved |
-| The tangent limit (2.4) | 234–238 | `stmt_tangent_limit` | `PaperIII.tangent_limit` | `CAT0/Log.lean` | proved |
-| First variation at a barycentre | 240–244 | `stmt_bary_first_variation` | `PaperIII.bary_first_variation` | `CAT0/BaryFV.lean` | proved |
-| Completion | 666 | `stmt_completion_CAT0` | `PaperIII.completion_CAT0` | `CAT0/Log.lean` | proved |
-| Lemma 2.2 for arbitrary finite arc families | 249–251 | `stmt_lem_IN_arc` | `PaperIII.lem_IN_arc` | `CAT0/LemIN.lean` | proved |
-| Theorem 5.3(a) | 523–526 | `stmt_thmD_a` | `PaperIII.thmD_a` | `CAT0/ThmDa.lean` | proved |
-| Corollary 6.17 | 997–999 | `stmt_cor_bridge` | `PaperIII.cor_bridge` | `Flags/CorBridge.lean` | proved |
-| Theorem 3.5 (A) relative to GS, EJZ, Helly | 306–313 | `stmt_thmA_rel` | `PaperIII.thmA_rel` | `Sec3/ThmA.lean` | proved relative to H_GS, H_EJZ, H_Helly |
-| Theorem 3.8 (B) relative to GS, EJZ, Helly and Lytchak (G3) | 367–374 | `stmt_thmB_rel` | `PaperIII.thmB_rel` | `Sec3/ThmB.lean` | proved relative to H_GS, H_EJZ, H_Helly, H_LytchakUltralimit |
-| Corollary 3.10 (C) relative to GS, EJZ, Helly, Mimura–Sako | 387–389 | `stmt_corC_rel` | `PaperIII.corC_rel` | `Sec3/CorC.lean` | proved relative to H_GS, H_EJZ, H_Helly, H_MimuraSako |
-| `γ_Had ≥ γ(·, 𝒱)` relative to VB | 762 | `stmt_gammaHad_ge_VB_rel` | `PaperIII.gammaHad_ge_VB_rel` | `Codes/HadRel.lean` | proved relative to H_VB |
-| Corollary 6.2, `γ_Had` bound, relative to VB | 758–764 | `stmt_cor_ff_had_rel` | `PaperIII.cor_ff_had_rel` | `Codes/HadRel.lean` | proved relative to H_VB |
-| Corollary 6.3, `γ_Had` bound, relative to VB | 772–778 | `stmt_cor_ur_had_rel` | `PaperIII.cor_ur_had_rel` | `Codes/HadRel.lean` | proved relative to H_VB |
-| Corollary 6.4, `γ_Had` bound, relative to VB | 786–795 | `stmt_cor_ur2_had_rel` | `PaperIII.cor_ur2_had_rel` | `Codes/HadRel2.lean` | proved relative to H_VB |
-| Theorem 6.7, `γ_Had` bound, relative to VB | 846–848 | `stmt_thm_schur_had_rel` | `PaperIII.thm_schur_had_rel` | `Codes/HadRel.lean` | proved relative to H_VB |
-| Corollary 6.9, `γ_Had` bound, relative to VB | 867–869 | `stmt_cor_product_had_rel` | `PaperIII.cor_product_had_rel` | `Codes/HadRel.lean` | proved relative to H_VB |
-| Proposition 6.10, `γ_Had` bound, relative to VB | 877–879 | `stmt_prop_bch_had_rel` | `PaperIII.prop_bch_had_rel` | `Codes/HadRel.lean` | proved relative to H_VB |
-| Theorem 6.19(ii), `γ_Had` bound, relative to VB | 1018–1027 | `stmt_thm_polygrowth_had_rel` | `PaperIII.thm_polygrowth_had_rel` | `Codes/HadRel2.lean` | proved relative to H_VB |
-| Corollary 6.21, `γ_Had` bound, relative to VB | 1062–1068 | `stmt_cor_polyring_had_rel` | `PaperIII.cor_polyring_had_rel` | `Codes/HadRel3.lean` | proved relative to H_VB |
-| Corollary 6.22, bound, relative to Bass–Guivarc'h and VB | 1076–1080 | `stmt_cor_nilpotent_rel` | `PaperIII.cor_nilpotent_rel` | `Codes/HadRel2.lean` | proved relative to H_BassGuivarch, H_VB |
-| Corollary 6.2, expansion claims | 763 | `stmt_cor_ff_expansion_rel` | `PaperIII.cor_ff_expansion_rel` | `Algebra/CorFFExp.lean` | proved relative to H_EJZ_EL, H_Lubotzky, H_SuperExp, H_VB |
-| Corollary 6.3, expansion claim | 777 | `stmt_cor_ur_expansion_rel` | `PaperIII.cor_ur_expansion_rel` | `Algebra/CorURExp.lean` | proved relative to H_EJZ_EL, H_Lubotzky |
-| Corollary 6.21, expansion claim | 1067 | `stmt_cor_polyring_expansion_rel` | `PaperIII.cor_polyring_expansion_rel` | `Algebra/CorPolyExp.lean` | proved relative to H_EJZ_EL, H_Lubotzky |
-| Theorem 6.5, `SL_N` | 802–807 | `stmt_thm_allff_SL_rel` | `PaperIII.thm_allff_SL_rel` | `Algebra/ThmAllFF.lean` | proved relative to H_RR, H_VB, H_LatticeT, H_Lubotzky |
-| Theorem 6.5, `Sp_{2N}` | 802–807 | `stmt_thm_allff_Sp_rel` | `PaperIII.thm_allff_Sp_rel` | `Algebra/ThmAllFF.lean` | proved relative to H_RR, H_VB, H_LatticeT, H_Lubotzky |
-| Theorem 7.1 | 1164–1170 | `stmt_thm_coarse_rel` | `PaperIII.thm_coarse_rel` | `Algebra/CoarseMain.lean` | proved relative to H_RR, H_VB |
-| Corollary 7.5 | 1224–1226 | `stmt_cor_dls_rel` | `PaperIII.cor_dls_rel` | `Flags/CorDLS.lean` | proved relative to H_VB, H_LMR00, H_EJZ_EL, H_Lubotzky, H_SuperExp |
+| Lemma 2.1(i) | 214–215 | `stmt_lem_poincare_basic_i` | `PaperIII.lem_poincare_basic_i` | `Flags/Poincare.lean` | proved |
+| Lemma 2.1(ii) | 216 | `stmt_lem_poincare_basic_ii` | `PaperIII.lem_poincare_basic_ii` | `Flags/Poincare.lean` | proved |
+| Theorem 3.5 (A) | 315–320 | `stmt_thmA` | `—` | `—` | not proved (by design: unconditional form of a theorem resting on deep published results) |
+| Theorem 3.8 (B) | 375–382 | `stmt_thmB` | `—` | `—` | not proved (by design: unconditional form of a theorem resting on deep published results) |
+| Corollary 3.10 (C) | 395–397 | `stmt_corC` | `—` | `—` | not proved (by design: unconditional form of a theorem resting on deep published results) |
+| Common adapted frame | 598 | `stmt_vb_commonFrame` | `PaperIII.vb_commonFrame` | `Flags/CommonFrame.lean` | proved |
+| `GL(V)` acts isometrically by transport of frames | 592 | `stmt_vb_glIsometric` | `PaperIII.vb_glIsometric` | `Flags/Transport.lean` | proved |
+| Level points | 598 | `stmt_vb_levelPoint` | `PaperIII.vb_levelPoint` | `Flags/Level.lean` | proved |
+| Lemma 4.2(i) | 602 | `stmt_lem_dist_i` | `PaperIII.lem_dist_i` | `Flags/FrameBasic.lean` | proved |
+| Lemma 4.2(i), jump form | 602 | `stmt_lem_dist_i_jumps` | `PaperIII.lem_dist_i_jumps` | `Flags/Jumps.lean` | proved |
+| Lemma 4.2(ii) | 603–607 | `stmt_lem_dist_ii` | `PaperIII.lem_dist_ii` | `Flags/Level.lean` | proved |
+| Corollary 4.3(i) | 621 | `stmt_cor_grass_i` | `PaperIII.cor_grass_i` | `Flags/Grass.lean` | proved |
+| Corollary 4.3(ii) | 622 | `stmt_cor_grass_ii` | `PaperIII.cor_grass_ii` | `Flags/Grass.lean` | proved |
+| Corollary 4.3(iii) | 623 | `stmt_cor_grass_iii` | `PaperIII.cor_grass_iii` | `Flags/Grass.lean` | proved |
+| Corollary 4.3(iv) | 624 | `stmt_cor_grass_iv` | `PaperIII.cor_grass_iv` | `Flags/Grass.lean` | proved |
+| Corollary 4.3(v) | 625 | `stmt_cor_grass_v` | `PaperIII.cor_grass_v` | `Flags/Grass.lean` | proved |
+| Proposition 4.4 | 636–641 | `stmt_prop_cocycle` | `PaperIII.prop_cocycle` | `Flags/Cocycle.lean` | proved |
+| Proposition 4.4, abelian case | 641 | `stmt_prop_cocycle_abelian` | `PaperIII.prop_cocycle_abelian` | `Flags/Cocycle.lean` | proved |
+| Lemma 4.5 | 648–650 | `stmt_lem_shift` | `PaperIII.lem_shift` | `Flags/Grass.lean` | proved |
+| Theorem 5.3(c) | 686 | `stmt_thmD_c` | `PaperIII.thmD_c` | `Codes/ThmD.lean` | proved |
+| Lemma 5.4 | 692 | `stmt_lem_bilinear` | `PaperIII.lem_bilinear` | `Codes/Bilinear.lean` | proved |
+| Lemma 5.5 | 704–705 | `stmt_lem_ranktail` | `PaperIII.lem_ranktail` | `Algebra/RankTail.lean` | proved |
+| Lemma 5.9 | 763–765 | `stmt_lem_bulge` | `PaperIII.lem_bulge` | `Codes/Bulge.lean` | proved |
+| Min-sum identity (proof of Thm 6.1) | 905 | `stmt_identity_minsum` | `PaperIII.identity_minsum` | `Flags/MinSum.lean` | proved |
+| Theorem 6.1 | 889–893 | `stmt_thm_shiftflag` | `PaperIII.thm_shiftflag` | `Algebra/ThmShiftflag.lean` | proved |
+| Corollary 6.2, bound | 916–920 | `stmt_cor_ff_bound` | `PaperIII.cor_ff_bound` | `Algebra/CorFF.lean` | proved |
+| Corollary 6.3, bound | 930–934 | `stmt_cor_ur_bound` | `PaperIII.cor_ur_bound` | `Algebra/CorUR.lean` | proved |
+| Corollary 6.4 | 944–952 | `stmt_cor_ur2` | `PaperIII.cor_ur2` | `Algebra/CorUR2.lean` | proved |
+| Lemma 6.6 | 991–997 | `stmt_lem_qcube` | `PaperIII.lem_qcube` | `Codes/QCube.lean` | proved |
+| Theorem 6.7 | 1004–1006 | `stmt_thm_schur` | `PaperIII.thm_schur` | `Codes/Schur.lean` | proved |
+| Corollary 6.9 | 1025–1026 | `stmt_cor_product` | `PaperIII.cor_product` | `Codes/CorProduct.lean` | proved |
+| Proposition 6.10 | 1035–1036 | `stmt_prop_bch` | `PaperIII.prop_bch` | `Codes/BCH.lean` | proved |
+| Theorem 6.11(b) | 1049–1052 | `stmt_thm_dichotomy_b` | `PaperIII.thm_dichotomy_b` | `Codes/DichotomyB.lean` | proved |
+| Proposition 6.12 | 1064–1066 | `stmt_prop_pinch` | `PaperIII.prop_pinch` | `Flags/Pinch.lean` | proved |
+| Theorem 6.14(i) | 1091 | `stmt_thm_distortion_i` | `PaperIII.thm_distortion_i` | `Flags/Dist5.lean` | proved |
+| Theorem 6.16(a) | 1132 | `stmt_thm_bridge_a` | `PaperIII.thm_bridge_a` | `Flags/Bridge5.lean` | proved |
+| Theorem 6.19 | 1176–1185 | `stmt_thm_polygrowth` | `PaperIII.thm_polygrowth` | `Algebra/ThmPolygrowth.lean` | proved |
+| Lemma 6.20 | 1189–1190 | `stmt_lem_pigeonhole` | `PaperIII.lem_pigeonhole` | `Algebra/Pigeonhole.lean` | proved |
+| Corollary 6.21, bound | 1220–1224 | `stmt_cor_polyring_bound` | `PaperIII.cor_polyring_bound` | `Algebra/CorPolyring.lean` | proved |
+| Corollary 6.23, first assertion | 1247–1250 | `stmt_cor_subexp_i` | `PaperIII.cor_subexp_i` | `Algebra/CorSubexp.lean` | proved |
+| Proposition 6.24 | 1265–1266 | `stmt_prop_maps_orbits` | `PaperIII.prop_maps_orbits` | `Flags/MapsOrbits.lean` | proved |
+| Lemma 6.25 | 1279–1280 | `stmt_lem_updown` | `PaperIII.lem_updown` | `Flags/UpDown.lean` | proved |
+| Lemma 6.26 | 1287–1288 | `stmt_lem_powers` | `PaperIII.lem_powers` | `Flags/Powers.lean` | proved |
+| Theorem 6.27 | 1295–1296 | `stmt_thm_barrier` | `PaperIII.thm_barrier` | `Flags/Powers.lean` | proved |
+| Corollary 6.28 | 1303–1307 | `stmt_cor_barrier` | `PaperIII.cor_barrier` | `Flags/Triangle.lean` | proved |
+| Finitely many ideals of each degree | 1365 | `stmt_OS_finite_ideals` | `PaperIII.OS_finite_ideals` | `Algebra/AuxFF.lean` | proved |
+| `O_S/𝔞` is finite-dimensional over `F_q` | 961 | `stmt_OS_quot_findim` | `PaperIII.OS_quot_findim` | `Algebra/AuxFF.lean` | proved |
+| Zero divisors of elements of an ideal | 971 | `stmt_OS_ideal_zero_divisor` | `PaperIII.OS_ideal_zero_divisor` | `Algebra/AuxFFZeroDiv.lean` | proved |
+| Lemma 2.2 | 257–259 | `stmt_lem_IN` | `PaperIII.lem_IN` | `CAT0/LemIN.lean` | proved |
+| Theorem 5.13 | 814–819 | `stmt_thm_F` | `PaperIII.thm_F` | `Bplus/ThmF.lean` | proved |
+| Lemma 5.14 | 826–831 | `stmt_lem_cones` | `PaperIII.lem_cones` | `Bplus/Assembly.lean` | proved |
+| Lemma 5.15 | 838–840 | `stmt_lem_tangentcone` | `PaperIII.lem_tangentcone` | `CAT0/TangentCone.lean` | proved |
+| Lemma 5.16 | 848–850 | `stmt_lem_centring` | `PaperIII.lem_centring` | `Bplus/Assembly.lean` | proved |
+| Theorem 6.16(b) relative to VB | 1133 | `stmt_thm_bridge_b_rel` | `PaperIII.thm_bridge_b_rel` | `Bplus/Assembly.lean` | proved relative to H_VB |
+| Barycentres | 233–237 | `stmt_bary` | `PaperIII.bary` | `Bplus/Assembly.lean` | proved |
+| The tangent limit (2.4) | 242–246 | `stmt_tangent_limit` | `PaperIII.tangent_limit` | `CAT0/Log.lean` | proved |
+| First variation at a barycentre | 248–252 | `stmt_bary_first_variation` | `PaperIII.bary_first_variation` | `CAT0/BaryFV.lean` | proved |
+| Completion | 824 | `stmt_completion_CAT0` | `PaperIII.completion_CAT0` | `CAT0/Log.lean` | proved |
+| Lemma 2.2 for arbitrary finite arc families | 257–259 | `stmt_lem_IN_arc` | `PaperIII.lem_IN_arc` | `CAT0/LemIN.lean` | proved |
+| Theorem 5.3(a) | 681–684 | `stmt_thmD_a` | `PaperIII.thmD_a` | `CAT0/ThmDa.lean` | proved |
+| Corollary 6.17 | 1155–1157 | `stmt_cor_bridge` | `PaperIII.cor_bridge` | `Flags/CorBridge.lean` | proved |
+| Theorem 3.5 (A) relative to GS, EJZ, Helly | 314–321 | `stmt_thmA_rel` | `PaperIII.thmA_rel` | `Sec3/ThmA.lean` | proved relative to H_GS, H_EJZ, H_Helly |
+| Theorem 3.8 (B) relative to GS, EJZ, Helly and Lytchak (G3) | 375–382 | `stmt_thmB_rel` | `PaperIII.thmB_rel` | `Sec3/ThmB.lean` | proved relative to H_GS, H_EJZ, H_Helly, H_LytchakUltralimit |
+| Corollary 3.10 (C) relative to GS, EJZ, Helly, Mimura–Sako | 395–397 | `stmt_corC_rel` | `PaperIII.corC_rel` | `Sec3/CorC.lean` | proved relative to H_GS, H_EJZ, H_Helly, H_MimuraSako |
+| `γ_Had ≥ γ(·, 𝒱)` relative to VB | 919 | `stmt_gammaHad_ge_VB_rel` | `PaperIII.gammaHad_ge_VB_rel` | `Codes/HadRel.lean` | proved relative to H_VB |
+| Corollary 6.2, `γ_Had` bound, relative to VB | 916–922 | `stmt_cor_ff_had_rel` | `PaperIII.cor_ff_had_rel` | `Codes/HadRel.lean` | proved relative to H_VB |
+| Corollary 6.3, `γ_Had` bound, relative to VB | 930–936 | `stmt_cor_ur_had_rel` | `PaperIII.cor_ur_had_rel` | `Codes/HadRel.lean` | proved relative to H_VB |
+| Corollary 6.4, `γ_Had` bound, relative to VB | 944–953 | `stmt_cor_ur2_had_rel` | `PaperIII.cor_ur2_had_rel` | `Codes/HadRel2.lean` | proved relative to H_VB |
+| Theorem 6.7, `γ_Had` bound, relative to VB | 1004–1006 | `stmt_thm_schur_had_rel` | `PaperIII.thm_schur_had_rel` | `Codes/HadRel.lean` | proved relative to H_VB |
+| Corollary 6.9, `γ_Had` bound, relative to VB | 1025–1027 | `stmt_cor_product_had_rel` | `PaperIII.cor_product_had_rel` | `Codes/HadRel.lean` | proved relative to H_VB |
+| Proposition 6.10, `γ_Had` bound, relative to VB | 1035–1037 | `stmt_prop_bch_had_rel` | `PaperIII.prop_bch_had_rel` | `Codes/HadRel.lean` | proved relative to H_VB |
+| Theorem 6.19(ii), `γ_Had` bound, relative to VB | 1176–1185 | `stmt_thm_polygrowth_had_rel` | `PaperIII.thm_polygrowth_had_rel` | `Codes/HadRel2.lean` | proved relative to H_VB |
+| Corollary 6.21, `γ_Had` bound, relative to VB | 1220–1226 | `stmt_cor_polyring_had_rel` | `PaperIII.cor_polyring_had_rel` | `Codes/HadRel3.lean` | proved relative to H_VB |
+| Corollary 6.22, bound, relative to Bass–Guivarc'h and VB | 1234–1238 | `stmt_cor_nilpotent_rel` | `PaperIII.cor_nilpotent_rel` | `Codes/HadRel2.lean` | proved relative to H_BassGuivarch, H_VB |
+| Corollary 6.2, expansion claims | 921 | `stmt_cor_ff_expansion_rel` | `PaperIII.cor_ff_expansion_rel` | `Algebra/CorFFExp.lean` | proved relative to H_EJZ_EL, H_Lubotzky, H_SuperExp, H_VB |
+| Corollary 6.3, expansion claim | 935 | `stmt_cor_ur_expansion_rel` | `PaperIII.cor_ur_expansion_rel` | `Algebra/CorURExp.lean` | proved relative to H_EJZ_EL, H_Lubotzky |
+| Corollary 6.21, expansion claim | 1225 | `stmt_cor_polyring_expansion_rel` | `PaperIII.cor_polyring_expansion_rel` | `Algebra/CorPolyExp.lean` | proved relative to H_EJZ_EL, H_Lubotzky |
+| Theorem 6.5, `SL_N` | 960–965 | `stmt_thm_allff_SL_rel` | `PaperIII.thm_allff_SL_rel` | `Algebra/ThmAllFF.lean` | proved relative to H_RR, H_VB, H_LatticeT, H_Lubotzky |
+| Theorem 6.5, `Sp_{2N}` | 960–965 | `stmt_thm_allff_Sp_rel` | `PaperIII.thm_allff_Sp_rel` | `Algebra/ThmAllFF.lean` | proved relative to H_RR, H_VB, H_LatticeT, H_Lubotzky |
+| Theorem 7.1 | 1322–1328 | `stmt_thm_coarse_rel` | `PaperIII.thm_coarse_rel` | `Algebra/CoarseMain.lean` | proved relative to H_RR, H_VB |
+| Corollary 7.5 | 1382–1384 | `stmt_cor_dls_rel` | `PaperIII.cor_dls_rel` | `Flags/CorDLS.lean` | proved relative to H_VB, H_LMR00, H_EJZ_EL, H_Lubotzky, H_SuperExp |
+| Theorem 3.13 (A′), all conclusions except (T) for Δ₂ | 453–455 | `stmt_thmAprime_rel` | `PaperIII.Aprime.thmAprime_rel` | `Aprime/ThmAprime.lean` | proved relative to (S1)–(S6), H_STV, H_Helly |
+| Theorem 3.13, (T) for Δ₂ | 453–455 | `stmt_thmAprime_T_rel` | `PaperIII.Aprime.thmAprime_T_rel` | `Aprime/ThmAprime.lean` | proved relative to (S5), H_PropT_finiteIndex |
+| Theorem 3.13, complete | 453–455 | `stmt_thmAprime_full_rel` | `PaperIII.Aprime.thmAprime_full_rel` | `Aprime/ThmAprime.lean` | proved relative to all of the above |
+| Theorem 3.13 for the algebra of [OpenAIper, OpenAIrf] | 453–455 | `stmt_thmAprime_inst_rel` | `PaperIII.Aprime.thmAprime_inst_rel` | `Aprime/ThmAprime.lean` | proved relative to H_P1P2_exists, (S6), H_STV, H_Helly |
+| Lemma 3.14 (phase homomorphism) | 459–461 | `stmt_lem_phase` | `PaperIII.Aprime.lem_phase` | `Aprime/Phase.lean` | proved relative to (S1); phase data as hypotheses |
+| Lemma 3.15 (cycle lemma) | 473–475 | `stmt_lem_cycle` | `PaperIII.Aprime.lem_cycle` | `Aprime/Cycle.lean` | proved relative to (S1), (S3), (S5); phase data as hypotheses |
+| Lemma 3.16 (walks) | 481–483 | `stmt_lem_walks` | `PaperIII.Aprime.lem_walks` | `Aprime/Walks.lean` | proved relative to (S1) |
+| Proposition 3.18 (finite index) | 516–518 | `stmt_prop_fpindex` | `PaperIII.Aprime.prop_fpindex` | `Aprime/FPIndex.lean` | proved relative to H_STV, (S1), (S4), (S5), (S6) |
+| Corollary 3.19, Theorem B′ | 532–534 | `stmt_thmBprime_rel` | `PaperIII.Aprime.thmBprime_rel` | `Aprime/CorBC.lean` | proved relative to the Thm 3.13 hypotheses and Lytchak |
+| Corollary 3.19, Corollary C′ | 532–534 | `stmt_corCprime_rel` | `PaperIII.Aprime.corCprime_rel` | `Aprime/CorBC.lean` | proved relative to the Thm 3.13 hypotheses and Mimura–Sako |
+| Corollary 3.19, \|Q_d\| → ∞ and expanders | 532–534 | `stmt_corQd_rel` | `PaperIII.Aprime.corQd_rel` | `Aprime/CorBC.lean` | proved relative to (S4), (S5), Lubotzky |
+| Theorem 3.8 for any f.g. group with the fixed-point property (proof of 3.19) | 537–540 | `stmt_thmB_gen_rel` | `PaperIII.Aprime.thmB_gen` | `Aprime/CorBC.lean` | proved relative to Lytchak |
+| Corollary 3.10 for any infinite f.g. group with the fixed-point property (proof of 3.19) | 537–540 | `stmt_corC_gen_rel` | `PaperIII.Aprime.corC_gen` | `Aprime/CorBC.lean` | proved relative to Mimura–Sako |
+| Lemma 3.17 (Stein–Tits–Vaserstein) | 497–499 | — | — | — | named hypothesis `H_STV`; the paper's proof is not formalised |
 
 
 ## 4a. Encoding choices
 How the paper's notions are rendered in Lean. Further details are in the docstrings of `PaperIII/Defs/` and `PaperIII/Statements/`. All were reviewed in the faithfulness audits.
 - **Graphs and Poincaré constants.**
   - Graphs are families of directed arcs.
-  - Cayley graphs use an indexed generating family, i.e. a multiset, as in the paper (l.728).
+  - Cayley graphs use an indexed generating family, i.e. a multiset, as in the paper (l.886).
   - γ(G, X) is the infimum in [0, ∞] of admissible constants, for an arbitrary distance function.
   - γ_Had is the supremum over Hadamard spaces in `Type`.
 - **Weighted flags** are filtrations `x : ℝ → Submodule k V` that are antitone, left-continuous and of trace 0. This is in bijection with the paper's classes of frame functions.
@@ -230,6 +264,14 @@ How the paper's notions are rendered in Lean. Further details are in the docstri
 - **Named hypotheses** are stated in the specific forms the paper uses, each with its source quoted and cited. The exceptions are the Riemann–Roch dimension counts and the Bass–Guivarc'h growth estimate, which are stated with a citation but not quoted, and, in `H_LatticeT`, Harder69 and Margulis91, which are cited for the lattice property next to the quoted BP89 §0.6. For instance, (T) for EL_n(R) is stated for finitely generated R, and Lytchak's lemma for the rescaled ultralimits of the class 𝒞_n.
 - **Universes.** Finite groups, index sets, fields and vector spaces are in `Type`. The spaces of the statements are universe-polymorphic where the paper's quantifier ranges over all spaces.
 
+- **§3.8 (Theorem A′).**
+  - The algebra is abstract: a unital F₂-algebra `R` with a finite alphabet `X` and a word-class map `cls : FreeMonoid X →* R`. The statements quantify over every `(R, X, cls)` satisfying the relevant inputs. The instance for the preprints' algebra is `stmt_thmAprime_inst_rel`, conditional on `H_P1P2_exists`; the Lean code does not construct that algebra.
+  - `Rge cls d` is the two-sided ideal generated by the classes of words of length ≥ d. Under (S1) it equals ⊕_{e≥d} R_e (`mem_Rge_iff`).
+  - "T misses a link" (Lemma 3.15) is stated through the word data. Lemma 3.14 (`rhoStar_eU`) identifies ρ_*π of the generators with the elementary matrices at the links, so it agrees with the paper's definition.
+  - St_n(B) is a `PresentedGroup` on `OffDiag n × B` with the three Steinberg relators. Steinberg indices are `Fin 12`, so the paper's i is Lean's i − 1.
+  - Property (T) of Δ₂ is a separate statement (`stmt_thmAprime_T_rel`). It and the combined `stmt_thmAprime_full_rel` are the only statements using `H_PropT_finiteIndex`.
+  - Proof routes differing from the text, with the statements unchanged: injectivity in Lemma 3.14 via the sum of all entries (L odd); finiteness in Lemma 3.15 via finite graded spans of the entries; |Q_d| → ∞ by separating finitely many elements in a single Q_d.
+
 ## 5. Differences from the paper, and facts proved beyond its text
 These are needed by the formal proofs. The paper uses them implicitly, or cites them.
 - **Prop 4.1 (Hadamard and proper).** The identification with the Euclidean cone over Δ(V) and the uniqueness of the metric are not formalized.
@@ -238,7 +280,7 @@ These are needed by the formal proofs. The paper uses them implicitly, or cites 
   - Completeness via the ℓ² embedding Φ of Thm 6.14(i).
   - Properness via finitely many frames.
 - **O_S has maximal ideals of unbounded degree and is not a field** (Thm 6.5). This is proved **from `H_RR`**: ℓ(0) ≤ 1, the product formula, and Riemann's inequality.
-- **ℓ²-products of pointed Hadamard spaces, and ℝ × such a product, are Hadamard.** The paper cites EMN25 Prop 6.4; here it is proved. It is used for the box-space targets of Thm 7.1 (paper l.1213–1215) and Cor 7.5; Thm 5.3(a) does not use it.
+- **ℓ²-products of pointed Hadamard spaces, and ℝ × such a product, are Hadamard.** The paper cites EMN25 Prop 6.4; here it is proved. It is used for the box-space targets of Thm 7.1 (paper l.1371–1373) and Cor 7.5; Thm 5.3(a) does not use it.
 - **Ultralimits.**
   - Ultralimits along nonprincipal ultrafilters are complete (Thms B, C, 5.3(a)).
   - Ultralimits of any sequence of CAT(0) spaces are CAT(0). Cor C uses this with a constant sequence, and Thm 5.3(a) with 𝒱(F^{2(N+1)}).
@@ -281,18 +323,19 @@ The final proof audit listed 18 inaccuracies (A1–A18) in the draft of this inv
 - Further additions: new statement files for the B+ and Extra items, each audited before freezing.
 - Frozen checksums of the definition, statement and hypothesis files are in `audit/FROZEN_STATEMENTS_SHA256SUMS`.
 - Docstring-only edit after freezing: the docstring of `stmt_cor_dls_rel` in `Statements/Rel.lean` now quotes the v2 statement of Corollary 7.5 ("ω(s) ≥ c√s − C′ for constants c > 0 and C′ ≥ 0"), which the Lean statement matches. No Lean code changed; the frozen checksum was regenerated.
-- Docstring-only edit after freezing: in `Hypotheses/PropertyT.lean`, the quotation of the paper (main.tex l.827) was updated to the current citations (BP89 §0.6; BHV08 Thms 1.4.15, 1.5.3, 1.7.1 and Prop 1.7.8), and the 2009 sequel of Lafforgue mentioned in the `H_SuperExp` docstring is marked as paraphrased. No Lean code changed; the frozen checksum of that file was regenerated.
+- Docstring-only edit after freezing: in `Hypotheses/PropertyT.lean`, the quotation of the paper (main.tex l.827 in version 2, l.985 in version 3) was updated to the current citations (BP89 §0.6; BHV08 Thms 1.4.15, 1.5.3, 1.7.1 and Prop 1.7.8), and the 2009 sequel of Lafforgue mentioned in the `H_SuperExp` docstring is marked as paraphrased. No Lean code changed; the frozen checksum of that file was regenerated.
+- Docstring-only edit after freezing: the main.tex line references in the §3.8 files (`Defs/Steinberg.lean`, `Defs/Aprime.lean`, `Hypotheses/Aprime.lean`, `Statements/Aprime.lean`, `Statements/AprimeCor.lean`, `Proofs/Aprime/`) were remapped from a pre-release draft to the version 3 source. In `Hypotheses/Aprime.lean`, the docstring of `H_P1P2_exists` no longer mentions corollary forms, which do not exist, and a reference to a local folder outside the package was removed. No Lean code changed; the frozen checksums of the five frozen files among them (all but `Proofs/Aprime/`) were regenerated.
 
 ## 7. Trust base, checks and audits
 - **Toolchain:** Lean 4 v4.35.0 and Mathlib v4.35.0, pinned in `lean-toolchain` and `lake-manifest.json`.
 - **Axioms.** Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. `audit/check_all.sh` builds every module under `PaperIII/Proofs/` and imports all of them, then prints `#print axioms`:
-  - (a) for every theorem whose conclusion is a paper statement `stmt_*` (82 theorems);
-  - (b) for the headline theorems that do not conclude a `stmt_`: `H_VB_holds`, `Flg.flagDist_triangle`, `Flg.flagDist_metric`, every theorem of `Proofs/Unconditional.lean`, and the internal lemmas named in the paper summary (26 theorems in all).
-- **Forbidden constructs.** There is no `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by` or `decide +kernel`. Plain `decide` is used only on small finite facts. The only `set_option` is `maxHeartbeats`, scoped to one theorem (`Algebra/CoarseThm.lean:158`).
+  - (a) for every theorem whose conclusion is a paper statement `stmt_*` (95 theorems);
+  - (b) for the headline theorems that do not conclude a `stmt_`: `H_VB_holds`, `Flg.flagDist_triangle`, `Flg.flagDist_metric`, every theorem of `Proofs/Unconditional.lean`, and the internal lemmas listed in §1 (26 theorems in all). The 13 theorems of §3.8 and the internal lemma `Aprime.finite_closure_graded` are also listed with their axioms by `audit/AxiomsAprime.lean`.
+- **Forbidden constructs.** There is no `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by` or `decide +kernel`. Plain `decide` is used only on small finite facts. The only `set_option` affecting elaboration is `maxHeartbeats`, scoped to one theorem (`Algebra/CoarseThm.lean:158`). The nine files of `Proofs/Aprime/` also switch off the style linter `linter.unusedSectionVars`, which does not affect checking.
 - **Statements.** They are `def stmt_X : Prop` in `PaperIII/Statements/`.
-  - Each was audited for faithfulness against the paper, in three statement audits: 68 core statements, 11 B+ statements and 2 Extra statements, 81 in total.
+  - Each was audited for faithfulness against the paper, in four statement audits: 68 core statements, 11 B+ statements, 2 Extra statements and 13 statements of §3.8 (version 3), 94 in total.
   - They are frozen by checksums (`audit/FROZEN_STATEMENTS_SHA256SUMS`).
   - The only post-audit mathematical correction is the empty-space fix in §3: `Nonempty` added to the fixed-point property and to Cor C. It was found by a prover during scoping, logged, and re-audited.
-- **Proofs.** They were audited for vacuity, i.e. whether a proof closes only through an encoding degeneracy: three independent proof audits (30, 29 and 39 theorems). No verdict was WEAK-ENCODING or VACUOUS.
+- **Proofs.** They were audited for vacuity, i.e. whether a proof closes only through an encoding degeneracy: three independent proof audits (30, 29 and 39 theorems) of the version 2 theorems. No verdict was WEAK-ENCODING or VACUOUS. For §3.8, the faithfulness audit of the 13 statements found that none is vacuous and that no named hypothesis implies the conclusion.
 
-**Status:** 78 of the 81 statements are proved. The three not proved are the *unconditional* forms of Thms A, B and C. These rest on deep published theorems, so their hypothesis-relative forms are proved instead (§2b).
+**Status:** 91 of the 94 statements are proved. The three not proved are the *unconditional* forms of Thms A, B and C. These rest on deep published theorems, so their hypothesis-relative forms are proved instead (§2b).

@@ -1,6 +1,8 @@
-15024690de4e382888dd681535ff924c21f8a1dec493ffd6f77d88b8de5e93af  ./FORMALIZATION.md
-8a870b0a9b0cfd57358473e743ac3fbe03025409193e627c4e3b49be74324c6e  ./README.md
-2156c87c92443d7d6c4e997a897b8741145fd33c86f106138a29cc322f42c68a  ./lean/PaperIII.lean
+21f1e2920f041a5ca7ff4c483d2df106908bdffb0c1ec2703ada7ddafa54cbb8  ./FORMALIZATION.md
+be37a9dfa6bc4a51cc644219edb8fa01278a3b1a92e87022656215d57eca1cb6  ./README.md
+c321cdaf4947624d18316f7aa88ec95417221be4b4b31039d9e28b0319e626ce  ./lean/PaperIII.lean
+2f1061531ce3d0842d65e22bed0e8e1ed785b41cc8fe07992ae8a84664d06174  ./lean/PaperIII/Aprime.lean
+af0526857a6c14e347a32f0a4e34d76498a71c7d4a6604eb9bc9f8431ca5a1a7  ./lean/PaperIII/Defs/Aprime.lean
 a444216b3922e1fdc0660701ed91ee83dc43d0ec2f12181ad3a5acca8276a1b5  ./lean/PaperIII/Defs/Basic.lean
 e70840a6d2202e110506993f119bed87b1aa9784bfb0b4b0428ae8214be7b435  ./lean/PaperIII/Defs/CAT0.lean
 bdd0c704f0ae4977733b2c3dcd1adc1ef916fa4f55263251f0e2cc848231b38b  ./lean/PaperIII/Defs/Codes.lean
@@ -11,7 +13,9 @@ afe6336631f678b111e1046dc2888a2e63832e32586e9343b80b930a5d932a19  ./lean/PaperII
 9ed328874548baecabd1e4c08ba12d0f069f8b9fedaab984757825cec90f9f90  ./lean/PaperIII/Defs/Groups.lean
 78df95139ea2ce32110043774b016132c00c65d45e8ae2cbca787d83c343c491  ./lean/PaperIII/Defs/Misc.lean
 ad47cbfdc07bcdb7e078f6885769dd3e32c55546762153120cbd18f07a046df2  ./lean/PaperIII/Defs/Poincare.lean
+c853cd08ab736ed257eeb6a9a52740aab7d115136839893623fb0c9284464855  ./lean/PaperIII/Defs/Steinberg.lean
 fa74150164115165129374f28e3270245e052b482187c3548cc56a5d8fec8bf0  ./lean/PaperIII/Defs/Ultralimit.lean
+6f2ddfe50a3d57f8970e34510f8a0a9e61cc4548b81c7f02e028b16357898e3a  ./lean/PaperIII/Hypotheses/Aprime.lean
 f351680dda450771a24399d3fbb8ab5a7aa90507a69d6d60f07c79f46f2b19f3  ./lean/PaperIII/Hypotheses/Arithmetic.lean
 6787f714c8fb9add1debee3bffcdb238675b8e519b15384eebb20d27c859283e  ./lean/PaperIII/Hypotheses/FixedPoints.lean
 1f1961bac9414badc51bb24d451b56aa94ef1391a82b546ca501c9f21b77ec04  ./lean/PaperIII/Hypotheses/Growth.lean
@@ -65,6 +69,15 @@ dfde951a6216037f24820b1e402ac70494d963de5aff0183a05000e575b40c9f  ./lean/PaperII
 f67374fe83fa977a96225ef98b20b8a82a0e28d3d3b1e354d02268bb7da5ebc1  ./lean/PaperIII/Proofs/Algebra/ThmPolygrowth.lean
 269be060ae1d48c3ff617f3aecb5818f408a5806701cf6226a0a37ece1d51cd9  ./lean/PaperIII/Proofs/Algebra/ThmShiftflag.lean
 267264cff92528cfea8e8cb79814ddcf3dca2a3ecf974213294bf16f88d0b5f9  ./lean/PaperIII/Proofs/Algebra/Transitivity.lean
+7b0619c3ba206583de6ae3e21eedf4f2a6725e1cbfa2eca9dec8304618bf123d  ./lean/PaperIII/Proofs/Aprime/CorBC.lean
+e162696427f6ab5e54e95a43df26a54fd69db518d3485bed6cd57a6dcf43f1f2  ./lean/PaperIII/Proofs/Aprime/Cycle.lean
+055774c220ef82034989661a5545cdeedbb9cc6230808b58b05e101d21da29a4  ./lean/PaperIII/Proofs/Aprime/CyclePos.lean
+114d93eece01e2c2d7f7650487da072a763434be7ba6fb0c5bf95c134f1cf382  ./lean/PaperIII/Proofs/Aprime/FPIndex.lean
+39ed79776888fe2c2e206e4c0a9d4f41d4321e2614b0838cd278d79068696abc  ./lean/PaperIII/Proofs/Aprime/Phase.lean
+21458ac39c609a91afbf16bbadb3d6ad315cb4fffa49805a99c3ba313b7da598  ./lean/PaperIII/Proofs/Aprime/ThmAprime.lean
+e6dbbe9cc4ae57d812b5e1c3ea4ea6ad7b2138642dc5f2d3c26ca4687db50d06  ./lean/PaperIII/Proofs/Aprime/Unitri.lean
+4e09c458035372ec4400b8c6c19f648d2755429d7f1a6d4cd8b00511b4460ef7  ./lean/PaperIII/Proofs/Aprime/Walks.lean
+1b52fa994feff53a9c396df2028c41b2021e7df9cd91b96a378996dcb636774f  ./lean/PaperIII/Proofs/Aprime/WordBasis.lean
 cd5e2c28bbff7275b29723e555d0c09625cca9b1d88d2b6c76f38963a4c79e63  ./lean/PaperIII/Proofs/Bplus.lean
 90e29337221e2e5a8c86b56f8b52ac7f2118175b4d6b611523ab2fc5ae28324a  ./lean/PaperIII/Proofs/Bplus/Assembly.lean
 4a980b1f2ff2cc58db0760aac8a9d63460d6229ae96bf437c376487161f12467  ./lean/PaperIII/Proofs/Bplus/Bary.lean
@@ -173,6 +186,8 @@ e5701aa92a88f166d8b4f17236b4c795f5d0cf6530a11246ba31827ed3c0fe4c  ./lean/PaperII
 1cd85fbfeae7b0db1665179ee08e26f023dae6df71178ed1eb1933383bb8e032  ./lean/PaperIII/Proofs/Sec3/UltraCAT0.lean
 c85ff7dbf4f069fa8c1ae4784d5c97eeea8b945175aa1ce4712186d3c78dd608  ./lean/PaperIII/Proofs/Sec3/WordBall.lean
 56a69a428ea6fc838e21a4ae9ddf05c50d129a2b2318861ce4a1db4a8cdec7e6  ./lean/PaperIII/Proofs/Unconditional.lean
+8b2265d95e226306b2bd4f667d7f3808ab78a77a0a9a94671b078b1465c631a7  ./lean/PaperIII/Statements/Aprime.lean
+26571f73ccdbf2ca30c3375686a3544a2dba82abad743c9af1756421237e612f  ./lean/PaperIII/Statements/AprimeCor.lean
 66d51a829936646b9e07a352546ae9f7cb2192c63c668c6f475d45e6777f8e6c  ./lean/PaperIII/Statements/AuxFF.lean
 747929ff63d84513ca57d5416bfefc19a66863c205b64ec2a6cd9f3a86c565e0  ./lean/PaperIII/Statements/Rel.lean
 e2de77d9a40623537d99110e183a5a22e3a0417910ec3b7aa5cbcfdc7caa17b5  ./lean/PaperIII/Statements/Sanity.lean
@@ -194,7 +209,8 @@ f0a83d777f4e96baac3332eccf1b04f6708e6481d089a96a0bbba02807a48460  ./lean/PaperII
 619b10ad591aee403152642fea8a6a977d8653fcad521ff92d6c0d2d4987a34a  ./lean/ThmA/Sanity.lean
 8e99cfcdcfcc8db016d2d840d6f1d0c44c070013a84a67c3f25cea7e6226549e  ./lean/ThmA/Step1.lean
 2dac69bc0a09d909d889999b72b743993f3a3e7a8fc55a25230416852aaa6284  ./lean/ThmA/Step3.lean
-1e8a1f4454548c2c0530a5126672dc1923f03ded480d645a2a5149a5674dab90  ./lean/audit/FROZEN_STATEMENTS_SHA256SUMS
+40b21561970f371d05e1d347a89b71b276d4ff9f597ee9e47a83f02c08ae8918  ./lean/audit/AxiomsAprime.lean
+f7af599b392b8a029868c2073b4ad872f796ce14b2c4c8eaef4931b1c39855e9  ./lean/audit/FROZEN_STATEMENTS_SHA256SUMS
 6f7b35b74325b396e011dbf46c62d388212e548ba2756f2ffc785fc9f06e1543  ./lean/audit/check_all.lean
 197305f57aa981e404f402352dd2d9c524762f36ed578547dd75110c3082925c  ./lean/audit/check_all.sh
 f252a5cfa7e72e212b88ddb2a18f48fcd4e41dc14cb4dd239de406eb0eca4201  ./lean/audit/reach.py
