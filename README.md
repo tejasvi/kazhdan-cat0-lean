@@ -4,7 +4,8 @@
 
 This repository contains a Lean 4 formalization of most of the results of the paper above.
 - **Status:** 91 of the 94 encoded statements are proved, using only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. There is no `sorry` and no `native_decide`.
-- **New in this version (paper version 3):** §3.8, Theorem 3.13 (Theorem A′) to Corollary 3.19, the fixed-point theorem for the finitely presented Steinberg group of the OpenAI preprints. These statements are proved relative to named hypotheses (`PaperIII/Hypotheses/Aprime.lean`; files `PaperIII/Statements/Aprime*.lean`, `PaperIII/Proofs/Aprime/`). The Lean code does not construct the preprints' algebra: the instance theorem is conditional on the named hypothesis `H_P1P2_exists`.
+- **Paper version 4** adds Sections 6.9 and 6.10, which are not formalised; the Lean code is unchanged, and only `FORMALIZATION.md` and this file were updated.
+- **New in paper version 3:** §3.8, Theorem 3.13 (Theorem A′) to Corollary 3.19, the fixed-point theorem for the finitely presented Steinberg group of the OpenAI preprints. These statements are proved relative to named hypotheses (`PaperIII/Hypotheses/Aprime.lean`; files `PaperIII/Statements/Aprime*.lean`, `PaperIII/Proofs/Aprime/`). The Lean code does not construct the preprints' algebra: the instance theorem is conditional on the named hypothesis `H_P1P2_exists`.
 - **Not proved:** the 3 unproved statements are the unconditional forms of Theorems 3.5, 3.8 and Corollary 3.10. These rest on deep published theorems, so their hypothesis-relative forms are proved instead.
 - **Published inputs:** deep published theorems enter only as named, cited hypotheses (`def H_X : Prop`), never as axioms.
 

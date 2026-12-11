@@ -17,6 +17,7 @@ This file is the detailed inventory of the Lean formalization of the paper "A re
 - **New in version 3: §3.8 (Theorem 3.13 = Theorem A′ to Corollary 3.19).** These 13 statements are proved relative to named hypotheses: the inputs (S1)–(S6) of the preprints [OpenAIper, OpenAIrf], Lemma 3.17 (`H_STV`), Lemma 3.3 (`H_Helly`), and, for property (T) of Δ₂ only, `H_PropT_finiteIndex` (BHV08 Thm 1.7.1). Corollary 3.19 also uses the existing `H_LytchakUltralimit`, `H_MimuraSako` and `H_Lubotzky`.
   - **The Lean code does not construct the algebra R of [OpenAIper, OpenAIrf].** Apart from the instance below, the §3.8 statements quantify over every algebra satisfying the stated inputs, or, for the general forms of Thm 3.8 and Cor 3.10, over every finitely generated group with the fixed-point property. The instance for the preprints' algebra (`stmt_thmAprime_inst_rel`) holds conditionally on the closed existential hypothesis `H_P1P2_exists`, which states that such an algebra exists.
   - Remark 3.21 (every prime) is not formalised.
+- **Version 4 of the paper** adds Sections 6.9 and 6.10, which are not formalised. The Lean code is unchanged from version 3; in this file only the line numbers in §4, for statements after Section 6, and the lists in §1 and §2c changed.
 - **Published inputs.** Deep published theorems enter only as **named, cited hypotheses** (`def H_X : Prop`), never as axioms. One of them, `H_VB` (Prop 4.1: the vector building is a Hadamard space), is itself **proved** in Lean (`H_VB_holds`).
 
 ## 2. What is formalized, by category
@@ -72,6 +73,7 @@ This file is the detailed inventory of the Lean formalization of the paper "A re
 | Cor 3.19 (B′, C′, expanders) | `thmBprime_rel`, `corCprime_rel`, `corQd_rel`; general forms `thmB_gen`, `corC_gen` | the Thm 3.13 hypotheses, Lytchak (dimension bound), Mimura–Sako, Lubotzky |
 
 ## 2c. Not formalised
+- Sections 6.9 and 6.10 (tripod-free targets of low dimension; spheres of directions), new in version 4 of the paper: Theorems 6.29, 6.38, 6.41 and 6.46 and the other results there.
 - Remark 3.21 (every prime), and Remark 3.20.
 - Lemma 3.17 and input (S6) of §3.8 are not proved in Lean; they enter as the named hypotheses `H_STV` and `H_P2_kernel`.
 - Thm 5.3(b) (Alexandrov embedding);
@@ -137,7 +139,7 @@ Each is a `def H_X : Prop` in `PaperIII/Hypotheses/`, whose docstring gives the 
 - Cor 6.22: virtual nilpotency.
 
 ## 4. Statement key
-For each statement: the paper item, its main.tex lines (in the version 3 source of the paper), the Lean statement, the Lean theorem proving it, and the file. Statements with "relative to" carry named hypotheses as formal arguments. Which of these the proof actually uses is in §2b and §3. `H_VB` is discharged everywhere by `H_VB_holds`; the H_VB-free forms are in `Proofs/Unconditional.lean`. Line numbers quoted in Lean docstrings refer to the version 2 source in the files of version 2, and to the version 3 source in the §3.8 files.
+For each statement: the paper item, its main.tex lines (in the version 4 source of the paper), the Lean statement, the Lean theorem proving it, and the file. Statements with "relative to" carry named hypotheses as formal arguments. Which of these the proof actually uses is in §2b and §3. `H_VB` is discharged everywhere by `H_VB_holds`; the H_VB-free forms are in `Proofs/Unconditional.lean`. Line numbers quoted in Lean docstrings refer to the version 2 source in the files of version 2, and to the version 3 source in the §3.8 files.
 
 | Paper item | main.tex | Lean statement | Lean theorem | File (`PaperIII/Proofs/`) | Status |
 |---|---|---|---|---|---|
@@ -186,7 +188,7 @@ For each statement: the paper item, its main.tex lines (in the version 3 source 
 | Lemma 6.26 | 1287–1288 | `stmt_lem_powers` | `PaperIII.lem_powers` | `Flags/Powers.lean` | proved |
 | Theorem 6.27 | 1295–1296 | `stmt_thm_barrier` | `PaperIII.thm_barrier` | `Flags/Powers.lean` | proved |
 | Corollary 6.28 | 1303–1307 | `stmt_cor_barrier` | `PaperIII.cor_barrier` | `Flags/Triangle.lean` | proved |
-| Finitely many ideals of each degree | 1365 | `stmt_OS_finite_ideals` | `PaperIII.OS_finite_ideals` | `Algebra/AuxFF.lean` | proved |
+| Finitely many ideals of each degree | 1635 | `stmt_OS_finite_ideals` | `PaperIII.OS_finite_ideals` | `Algebra/AuxFF.lean` | proved |
 | `O_S/𝔞` is finite-dimensional over `F_q` | 961 | `stmt_OS_quot_findim` | `PaperIII.OS_quot_findim` | `Algebra/AuxFF.lean` | proved |
 | Zero divisors of elements of an ideal | 971 | `stmt_OS_ideal_zero_divisor` | `PaperIII.OS_ideal_zero_divisor` | `Algebra/AuxFFZeroDiv.lean` | proved |
 | Lemma 2.2 | 257–259 | `stmt_lem_IN` | `PaperIII.lem_IN` | `CAT0/LemIN.lean` | proved |
@@ -220,8 +222,8 @@ For each statement: the paper item, its main.tex lines (in the version 3 source 
 | Corollary 6.21, expansion claim | 1225 | `stmt_cor_polyring_expansion_rel` | `PaperIII.cor_polyring_expansion_rel` | `Algebra/CorPolyExp.lean` | proved relative to H_EJZ_EL, H_Lubotzky |
 | Theorem 6.5, `SL_N` | 960–965 | `stmt_thm_allff_SL_rel` | `PaperIII.thm_allff_SL_rel` | `Algebra/ThmAllFF.lean` | proved relative to H_RR, H_VB, H_LatticeT, H_Lubotzky |
 | Theorem 6.5, `Sp_{2N}` | 960–965 | `stmt_thm_allff_Sp_rel` | `PaperIII.thm_allff_Sp_rel` | `Algebra/ThmAllFF.lean` | proved relative to H_RR, H_VB, H_LatticeT, H_Lubotzky |
-| Theorem 7.1 | 1322–1328 | `stmt_thm_coarse_rel` | `PaperIII.thm_coarse_rel` | `Algebra/CoarseMain.lean` | proved relative to H_RR, H_VB |
-| Corollary 7.5 | 1382–1384 | `stmt_cor_dls_rel` | `PaperIII.cor_dls_rel` | `Flags/CorDLS.lean` | proved relative to H_VB, H_LMR00, H_EJZ_EL, H_Lubotzky, H_SuperExp |
+| Theorem 7.1 | 1592–1598 | `stmt_thm_coarse_rel` | `PaperIII.thm_coarse_rel` | `Algebra/CoarseMain.lean` | proved relative to H_RR, H_VB |
+| Corollary 7.5 | 1652–1654 | `stmt_cor_dls_rel` | `PaperIII.cor_dls_rel` | `Flags/CorDLS.lean` | proved relative to H_VB, H_LMR00, H_EJZ_EL, H_Lubotzky, H_SuperExp |
 | Theorem 3.13 (A′), all conclusions except (T) for Δ₂ | 453–455 | `stmt_thmAprime_rel` | `PaperIII.Aprime.thmAprime_rel` | `Aprime/ThmAprime.lean` | proved relative to (S1)–(S6), H_STV, H_Helly |
 | Theorem 3.13, (T) for Δ₂ | 453–455 | `stmt_thmAprime_T_rel` | `PaperIII.Aprime.thmAprime_T_rel` | `Aprime/ThmAprime.lean` | proved relative to (S5), H_PropT_finiteIndex |
 | Theorem 3.13, complete | 453–455 | `stmt_thmAprime_full_rel` | `PaperIII.Aprime.thmAprime_full_rel` | `Aprime/ThmAprime.lean` | proved relative to all of the above |
