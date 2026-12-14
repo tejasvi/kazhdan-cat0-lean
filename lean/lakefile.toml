@@ -1,6 +1,6 @@
 name = "thma"
 version = "0.1.0"
-defaultTargets = ["ThmA", "PaperIII"]
+defaultTargets = ["ThmA", "PaperIII", "P23"]
 
 [leanOptions]
 autoImplicit = false
@@ -19,3 +19,8 @@ name = "ThmA"
 
 [[lean_lib]]
 name = "PaperIII"
+
+# Named hypotheses discharged after version 2.1, and the statements without them
+# (2026-12-14); see FORMALIZATION.md.
+[[lean_lib]]
+name = "P23"

@@ -17,8 +17,16 @@ This file is the detailed inventory of the Lean formalization of the paper "A re
 - **New in version 3: §3.8 (Theorem 3.13 = Theorem A′ to Corollary 3.19).** These 13 statements are proved relative to named hypotheses: the inputs (S1)–(S6) of the preprints [OpenAIper, OpenAIrf], Lemma 3.17 (`H_STV`), Lemma 3.3 (`H_Helly`), and, for property (T) of Δ₂ only, `H_PropT_finiteIndex` (BHV08 Thm 1.7.1). Corollary 3.19 also uses the existing `H_LytchakUltralimit`, `H_MimuraSako` and `H_Lubotzky`.
   - **The Lean code does not construct the algebra R of [OpenAIper, OpenAIrf].** Apart from the instance below, the §3.8 statements quantify over every algebra satisfying the stated inputs, or, for the general forms of Thm 3.8 and Cor 3.10, over every finitely generated group with the fixed-point property. The instance for the preprints' algebra (`stmt_thmAprime_inst_rel`) holds conditionally on the closed existential hypothesis `H_P1P2_exists`, which states that such an algebra exists.
   - Remark 3.21 (every prime) is not formalised.
-- **Version 4 of the paper** adds Sections 6.9 and 6.10, which are not formalised. The Lean code is unchanged from version 3; in this file only the line numbers in §4, for statements after Section 6, and the lists in §1 and §2c changed.
-- **Published inputs.** Deep published theorems enter only as **named, cited hypotheses** (`def H_X : Prop`), never as axioms. One of them, `H_VB` (Prop 4.1: the vector building is a Hadamard space), is itself **proved** in Lean (`H_VB_holds`).
+- **Version 4 of the paper** adds Sections 6.9 and 6.10, which are not formalised. That release left the Lean code of version 3 unchanged; in this file it changed only the line numbers in §4, for statements after Section 6, and the lists in §1 and §2c. The present release adds the library `P23` (below).
+- **Published inputs.** Deep published theorems enter only as **named, cited hypotheses** (`def H_X : Prop`), never as axioms. Six of them are themselves **proved** in Lean: `H_VB` (Prop 4.1: the vector building is a Hadamard space; `H_VB_holds`), and the five hypotheses of the library `P23` below.
+- **New in this release (after version 2.1): the library `P23`** (folder `P23/`, root module `P23.lean`; built by a plain `lake build`). It proves five more named hypotheses exactly as stated, with the standard axioms only:
+  - `H_P2_kernel`, the input (S6) of §3.8 (`P23.H_P2_kernel_holds`);
+  - `H_STV`, the paper's Lemma 3.17, by the paper's own proof (`P23.H_STV_holds`);
+  - `H_MimuraSako`, in every universe (`P23.H_MimuraSako_holds`);
+  - `H_PropT_finiteIndex`, BHV08 Thm 1.7.1 for discrete groups (`P23.H_PropT_finiteIndex_holds`);
+  - `H_Lubotzky`, Lubotzky's Prop 3.3.1 in the spectral form the paper uses (`P23.H_Lubotzky_holds`).
+
+  It also proves **15 paper results with these hypotheses (and `H_VB`, and for Cor 6.22 the unused `H_BassGuivarch`) removed** (§2d). Two of them use no named hypothesis at all: Corollary 3.10 for every infinite finitely generated group with the fixed-point property, and the bound of Corollary 6.22. Theorem 3.13 (A′), with property (T) of Δ₂, now rests on `H_Helly` and the preprint inputs (S1)–(S5) only. No frozen statement changed.
 
 ## 2. What is formalized, by category
 
@@ -51,31 +59,34 @@ This file is the detailed inventory of the Lean formalization of the paper "A re
   - Thm 6.19, Lemma 6.20, Cor 6.21 (bound and γ_Had form), Cor 6.23(i);
   - Prop 6.24, Lemmas 6.25, 6.26, Thm 6.27, Cor 6.28;
   - the three facts on S-integers `stmt_OS_*`: finite-dimensional quotients, finitely many ideals of each degree, and the zero-divisor degree bound.
+- **In the library `P23`, with no named hypothesis** (§2d):
+  - Cor 3.10 for every infinite finitely generated group with the fixed-point property (`P23.corC_gen_P23`; the fixed-point property is a premise of this general statement);
+  - Cor 6.22, first assertion (the bound) (`P23.cor_nilpotent_P23`);
+  - Lemma 3.17 (`P23.H_STV_holds`) and the input (S6) (`P23.H_P2_kernel_holds`).
 
 ## 2b. Results proved relative to the named hypotheses (hypotheses actually used)
 | Result | Lean theorem | Hypotheses actually used |
 |---|---|---|
 | Thm A (3.5) | `thmA_rel` | GS, EJZ, Helly |
 | Thm B (3.8), including Prop 3.7 for 𝒞_n | `thmB_rel` | GS, EJZ, Helly, Lytchak (dimension bound) |
-| Cor C (3.10) | `corC_rel` | GS, EJZ, Helly, Mimura–Sako |
+| Cor C (3.10) | `corC_rel`; `P23.corC_P23` | GS, EJZ, Helly, Mimura–Sako; **P23 form: GS, EJZ, Helly** |
 | Cor 6.2, expansion and Θ(log²) | `cor_ff_expansion_rel`; H_SuperExp-only form `cor_ff_expansion_core` | SuperExp |
-| Cor 6.3, expansion | `cor_ur_expansion_rel` | EJZ_EL, Lubotzky |
-| Cor 6.21, expansion | `cor_polyring_expansion_rel` | EJZ_EL, Lubotzky |
-| Cor 6.22, first assertion (the bound) | `cor_nilpotent_rel` / `cor_nilpotent_of_BassGuivarch` | none: the Bass–Guivarc'h binder is formally present but unused. There is no binder-free form, because removing it would mean copying the proof. |
-| Thm 6.5, SL_N and Sp_2N | `thm_allff_SL_rel`, `thm_allff_Sp_rel`; H_VB-free forms `thm_allff_SL_of`, `thm_allff_Sp_of` | RR, LatticeT, Lubotzky |
+| Cor 6.3, expansion | `cor_ur_expansion_rel`; `P23.cor_ur_expansion_P23` | EJZ_EL, Lubotzky; **P23 form: EJZ_EL** |
+| Cor 6.21, expansion | `cor_polyring_expansion_rel`; `P23.cor_polyring_expansion_P23` | EJZ_EL, Lubotzky; **P23 form: EJZ_EL** |
+| Cor 6.22, first assertion (the bound) | `cor_nilpotent_rel` / `cor_nilpotent_of_BassGuivarch`; `P23.cor_nilpotent_P23` | none: the Bass–Guivarc'h binder is formally present but unused. **P23 form: no named hypothesis** (a copy of the proof with the binders of `H_BassGuivarch` and `H_VB` removed). |
+| Thm 6.5, SL_N and Sp_2N | `thm_allff_SL_rel`, `thm_allff_Sp_rel`; H_VB-free forms `thm_allff_SL_of`, `thm_allff_Sp_of`; `P23.thm_allff_SL_P23`, `P23.thm_allff_Sp_P23` | RR, LatticeT, Lubotzky; **P23 forms: RR, LatticeT** |
 | Thm 7.1, including Lemma 7.3 and Lemma 7.2 (part (i) in its final form d² ≥ ℓL²/4) | `thm_coarse_rel`; H_VB-free form `thm_coarse_of` | RR |
 | Cor 7.5 | `cor_dls_rel` / `cor_dls_of` | LMR00, SuperExp |
-| Thm 3.13 (A′), all conclusions except (T) for Δ₂ | `Aprime.thmAprime_rel` | (S1)–(S6), STV, Helly |
-| Thm 3.13, (T) for Δ₂ | `thmAprime_T_rel` | (S5), PropT_finiteIndex |
-| Thm 3.13, complete | `thmAprime_full_rel` | (S1)–(S6), STV, Helly, PropT_finiteIndex |
-| Thm 3.13 for the algebra of [OpenAIper, OpenAIrf] | `thmAprime_inst_rel` | P1P2_exists, (S6), STV, Helly |
-| Lemmas 3.14–3.16, Prop 3.18 | `lem_phase`, `lem_cycle`, `lem_walks`, `prop_fpindex` | subsets of (S1)–(S6) and STV (see §4) |
-| Cor 3.19 (B′, C′, expanders) | `thmBprime_rel`, `corCprime_rel`, `corQd_rel`; general forms `thmB_gen`, `corC_gen` | the Thm 3.13 hypotheses, Lytchak (dimension bound), Mimura–Sako, Lubotzky |
+| Thm 3.13 (A′), all conclusions except (T) for Δ₂ | `Aprime.thmAprime_rel`; `P23.thmAprime_P23` | (S1)–(S6), STV, Helly; **P23 form: (S1)–(S5), Helly** |
+| Thm 3.13, (T) for Δ₂ | `thmAprime_T_rel`; `P23.thmAprime_T_P23` | (S5), PropT_finiteIndex; **P23 form: (S5)** |
+| Thm 3.13, complete | `thmAprime_full_rel`; `P23.thmAprime_full_P23` | (S1)–(S6), STV, Helly, PropT_finiteIndex; **P23 form: (S1)–(S5), Helly** |
+| Thm 3.13 for the algebra of [OpenAIper, OpenAIrf] | `thmAprime_inst_rel`; `P23.thmAprime_inst_P23` | P1P2_exists, (S6), STV, Helly; **P23 form: P1P2_exists, Helly** |
+| Lemmas 3.14–3.16, Prop 3.18 | `lem_phase`, `lem_cycle`, `lem_walks`, `prop_fpindex`; `P23.prop_fpindex_P23` | subsets of (S1)–(S6) and STV (see §4); **P23 form of Prop 3.18: (S1), (S4), (S5)** |
+| Cor 3.19 (B′, C′, expanders) | `thmBprime_rel`, `corCprime_rel`, `corQd_rel`; general forms `thmB_gen`, `corC_gen`; `P23.thmBprime_P23`, `P23.corCprime_P23`, `P23.corQd_P23`, `P23.corC_gen_P23` | the Thm 3.13 hypotheses, Lytchak (dimension bound), Mimura–Sako, Lubotzky; **P23 forms: B′: (S1)–(S5), Helly, Lytchak; C′: (S1)–(S5), Helly; expanders: (S4), (S5); general Cor 3.10: none** |
 
 ## 2c. Not formalised
 - Sections 6.9 and 6.10 (tripod-free targets of low dimension; spheres of directions), new in version 4 of the paper: Theorems 6.29, 6.38, 6.41 and 6.46 and the other results there.
 - Remark 3.21 (every prime), and Remark 3.20.
-- Lemma 3.17 and input (S6) of §3.8 are not proved in Lean; they enter as the named hypotheses `H_STV` and `H_P2_kernel`.
 - Thm 5.3(b) (Alexandrov embedding);
 - Thm 5.10 (Markov type);
 - Cor 6.8 (AG codes / Garcia–Stichtenoth tower);
@@ -94,8 +105,35 @@ This file is the detailed inventory of the Lean formalization of the paper "A re
 - The clauses "which is of order log|G_k|" in Cor 6.3 and "which is of order D²" in Thm 6.5 (asymptotic glosses). The bounds themselves, and γ_Had(G_𝔭) = Θ(log²|G_𝔭|) in Thm 6.5, are proved.
 - Definition 5.1 enters as a Lean definition for countable discrete spaces (see §4a), which covers its use in Thm 5.3(c). Questions 5.2, 5.7, 5.8 and 5.12 are not claims.
 
+## 2d. The library `P23`: statements with discharged hypotheses removed
+The five `*_holds` theorems of `P23` prove the named hypotheses `H_P2_kernel`, `H_STV`, `H_MimuraSako`, `H_PropT_finiteIndex` and `H_Lubotzky` exactly as stated in `PaperIII/Hypotheses/`. For each frozen statement with one of these five among its premises, except `stmt_cor_ff_expansion_rel` and `stmt_cor_dls_rel` (see the notes), and for `stmt_cor_nilpotent_rel`, `P23` gives the statement with exactly the premises listed below removed (including `H_VB` where it is also a premise) and proves it. The H_VB-free forms of the other statements with `H_VB` remain those of `Proofs/Unconditional.lean`. Except for the two forms of Thm 6.5, each new statement `stmt_X_P23` is written out in full, and an `example … := rfl` checks that it is definitionally the frozen statement with exactly the listed premises removed; the two forms of Thm 6.5 (about 40 lines each) are stated as `type_of% (…)` of the package theorem proving the frozen statement (`thm_allff_SL_rel`, `thm_allff_Sp_rel`) applied to the `_holds` terms, as in `Proofs/Unconditional.lean`.
+
+| Paper item | Frozen statement | Premises removed | Premises left | New theorem | File |
+|---|---|---|---|---|---|
+| Cor 3.10 for every infinite f.g. group with the fixed-point property (proof of 3.19) | `stmt_corC_gen_rel` | `H_MimuraSako` | **none** | `P23.corC_gen_P23` | `P23/Unconditional.lean` |
+| Cor 3.10 (C) | `stmt_corC_rel` | `H_MimuraSako` | `H_GS`, `H_EJZ`, `H_Helly` | `P23.corC_P23` | `P23/Unconditional.lean` |
+| Thm 3.13 (A′), all but (T) for Δ₂ | `stmt_thmAprime_rel` | `H_STV`, `H_P2_kernel` | `H_Helly`, (S1)–(S5) | `P23.thmAprime_P23` | `P23/Unconditional.lean` |
+| Thm 3.13 for the preprints' algebra | `stmt_thmAprime_inst_rel` | `H_STV`, `H_P2_kernel` | `H_Helly`, `H_P1P2_exists` | `P23.thmAprime_inst_P23` | `P23/Unconditional.lean` |
+| Prop 3.18 | `stmt_prop_fpindex` | `H_STV`, `H_P2_kernel` | (S1), (S4), (S5) | `P23.prop_fpindex_P23` | `P23/Unconditional.lean` |
+| Cor 3.19, Theorem B′ | `stmt_thmBprime_rel` | `H_STV`, `H_P2_kernel` | `H_Helly`, `H_LytchakUltralimit`, (S1)–(S5) | `P23.thmBprime_P23` | `P23/Unconditional.lean` |
+| Cor 3.19, Corollary C′ | `stmt_corCprime_rel` | `H_STV`, `H_P2_kernel`, `H_MimuraSako` | `H_Helly`, (S1)–(S5) | `P23.corCprime_P23` | `P23/Unconditional.lean` |
+| Thm 3.13, (T) for Δ₂ | `stmt_thmAprime_T_rel` | `H_PropT_finiteIndex` | (S5) | `P23.thmAprime_T_P23` | `P23/Unconditional.lean` |
+| Thm 3.13, complete | `stmt_thmAprime_full_rel` | `H_STV`, `H_P2_kernel`, `H_PropT_finiteIndex` | `H_Helly`, (S1)–(S5) | `P23.thmAprime_full_P23` | `P23/Unconditional.lean` |
+| Cor 3.19, `\|Q_d\| → ∞` and expanders | `stmt_corQd_rel` | `H_Lubotzky` | (S4), (S5) | `P23.corQd_P23` | `P23/UnconditionalLub.lean` |
+| Cor 6.3, expansion | `stmt_cor_ur_expansion_rel` | `H_Lubotzky` | `H_EJZ_EL` | `P23.cor_ur_expansion_P23` | `P23/UnconditionalLub.lean` |
+| Cor 6.21, expansion | `stmt_cor_polyring_expansion_rel` | `H_Lubotzky` | `H_EJZ_EL` | `P23.cor_polyring_expansion_P23` | `P23/UnconditionalLub.lean` |
+| Thm 6.5, `SL_N` | `stmt_thm_allff_SL_rel` | `H_VB`, `H_Lubotzky` | `H_RR`, `H_LatticeT` | `P23.thm_allff_SL_P23` | `P23/UnconditionalLub.lean` |
+| Thm 6.5, `Sp_2N` | `stmt_thm_allff_Sp_rel` | `H_VB`, `H_Lubotzky` | `H_RR`, `H_LatticeT` | `P23.thm_allff_Sp_P23` | `P23/UnconditionalLub.lean` |
+| Cor 6.22, bound | `stmt_cor_nilpotent_rel` | `H_BassGuivarch` (formally redundant), `H_VB` | **none** | `P23.cor_nilpotent_P23` | `P23/CorNilpotent.lean` |
+
+Notes.
+- "None" in the first row means no named hypothesis. The statement is a theorem about *every* infinite finitely generated group with the fixed-point property, so that property remains a premise; for the paper's groups Ḡ and Δ it is supplied by Theorems 3.5 and 3.13, which rest on the hypotheses in the corresponding rows. In the last row, the degree of polynomial growth `m` (`HasGrowthDegree T m`) is a premise of the statement, as in the paper and the frozen statement; its existence for a given group (Bass–Guivarc'h) is not formalised.
+- The proof of `P23.cor_nilpotent_P23` is a copy of the proof of `cor_nilpotent_rel_of_polygrowth` with the two premises removed; an `example … := rfl` checks `stmt_cor_nilpotent_rel = (H_BassGuivarch → H_VB.{0,0} → stmt_cor_nilpotent_P23)`.
+- `stmt_cor_ff_expansion_rel` and `stmt_cor_dls_rel` also list `H_Lubotzky`, but it is formally redundant there; `cor_ff_expansion_core` and `cor_dls_of` already avoid it.
+- `H_BassGuivarch` itself is not proved; after `P23` no statement needs it.
+
 ## 3. Named hypotheses: the published theorems used as inputs
-Each is a `def H_X : Prop` in `PaperIII/Hypotheses/`, whose docstring gives the citation and quotes the source statement. The exceptions: the Riemann–Roch dimension counts (`H_RR`, which also contains the finiteness of zeros and poles and the product formula) and the Bass–Guivarc'h growth estimate are cited but not quoted, and in `H_LatticeT` Harder69 and Margulis91 are cited for the lattice property without quotation, next to the quoted BP89 §0.6. Faithfulness was audited in the statement audit and in a separate degenerate-case sweep. **None is an axiom.** A result that uses one takes it as an explicit argument. Each is stated in the form in which the paper uses it. Where that form is a special case or a combination of the quoted statements, as for property (T) of 𝒢(O_S), super-expansion, or Lubotzky's proposition combined with the discrete Cheeger inequality, the step from the sources to the Lean proposition is checked by hand, not in Lean.
+Each is a `def H_X : Prop` in `PaperIII/Hypotheses/`, whose docstring gives the citation and quotes the source statement. The exceptions: the Riemann–Roch dimension counts (`H_RR`, which also contains the finiteness of zeros and poles and the product formula) and the Bass–Guivarc'h growth estimate are cited but not quoted, and in `H_LatticeT` Harder69 and Margulis91 are cited for the lattice property without quotation, next to the quoted BP89 §0.6. Faithfulness was audited in the statement audit and in a separate degenerate-case sweep. **None is an axiom.** A result that uses one takes it as an explicit argument. Each is stated in the form in which the paper uses it. Where that form is a special case or a combination of the quoted statements, as for property (T) of 𝒢(O_S), super-expansion, or Lubotzky's proposition combined with the discrete Cheeger inequality, the step from the sources to the Lean proposition is checked by hand, not in Lean (for `H_Lubotzky` this no longer matters: the Lean proposition itself is proved, §2d).
 
 "Used" means the hypothesis occurs in the proof term and is used as in the paper. "Unused" means it is an argument of the frozen statement but does not occur in the proof term; for the Cor 6.2 expansion and Cor 7.5 this was machine-checked by the final proof audit.
 
@@ -108,20 +146,20 @@ Each is a `def H_X : Prop` in `PaperIII/Hypotheses/`, whose docstring gives the 
 | `H_P2_central` (S3) | [OpenAIrf, Prop. 7.1(ii)]: J_r central for r ≥ 6 | §3.8: Lemma 3.15, Thm 3.13, Cor 3.19 | – |
 | `H_P2_finite` (S4) | [OpenAIrf, Prop. 8.1]: St_12(R/R_{≥d}) finite and separating | §3.8: Prop 3.18, Thm 3.13, Cor 3.19 | – |
 | `H_P1P2_group` (S5) | [OpenAIper, Thm 1.1, Cor. 1.2], [OpenAIrf, §8] | §3.8: Lemma 3.15, Prop 3.18, Thm 3.13, Cor 3.19 | – |
-| `H_P2_kernel` (S6) | [OpenAIrf, proof of Lemma 6.3] (a consequence of the Steinberg presentation) | §3.8: Prop 3.18, Thm 3.13, Cor 3.19 (B′, C′) | – |
-| `H_STV` | Lemma 3.17 of the paper (Stein–Tits–Vaserstein; [Tits76], [VZ20, Lemma 1]); the paper's own proof is not formalised | §3.8: Prop 3.18, Thm 3.13, Cor 3.19 (B′, C′) | – |
-| `H_PropT_finiteIndex` | BHV08 Thm 1.7.1: property (T) passes to subgroups of finite index | only property (T) of Δ₂ (`thmAprime_T_rel`, `thmAprime_full_rel`) | – |
+| ~~`H_P2_kernel`~~ (S6) | [OpenAIrf, proof of Lemma 6.3] (a consequence of the Steinberg presentation) | **PROVED in Lean: `PaperIII.P23.H_P2_kernel_holds`** (every rank n). Still used by the package proofs of Prop 3.18, Thm 3.13, Cor 3.19 (B′, C′); forms without it in §2d. | – |
+| ~~`H_STV`~~ | Lemma 3.17 of the paper (Stein–Tits–Vaserstein; [Tits76], [VZ20, Lemma 1]) | **PROVED in Lean: `PaperIII.P23.H_STV_holds`**, by the paper's own proof. Still used by the package proofs of Prop 3.18, Thm 3.13, Cor 3.19 (B′, C′); forms without it in §2d. | – |
+| ~~`H_PropT_finiteIndex`~~ | BHV08 Thm 1.7.1: property (T) passes to subgroups of finite index | **PROVED in Lean: `PaperIII.P23.H_PropT_finiteIndex_holds`.** Still used by the package proofs of `thmAprime_T_rel`, `thmAprime_full_rel`; forms without it in §2d. | – |
 | `H_P1P2_exists` | existence of an algebra with (S1)–(S5), i.e. the algebra of [OpenAIper, Thm 3.7] = [OpenAIrf, Prop. 2.1] | only `thmAprime_inst_rel` | – |
 | `H_Helly` | the paper's Lemma 3.3, which the paper deduces from the topological Helly theorem of Kleiner and Caprace–Lytchak; its proof is not formalised | as `H_GS`; §3.8: Thm 3.13 and Cor 3.19 (B′, C′), through `Sec3.fixedPointProperty_of_ii` | – |
 | `H_LytchakUltralimit` | Lytchak05 Lemma 11.1, as quoted in CL10 §2.1 | Thm B(i), through Prop 3.7 for 𝒞_n. The proof uses **only its dimension bound**; the CAT(0) of the ultralimit comes from the proved `Sec3.ultralimit_isCAT0`. §3.8: Cor 3.19 (B′), through `thmB_gen`, in the same way. | – |
-| `H_MimuraSako` | Mimura–Sako | Cor C, first clause; §3.8: Cor 3.19 (C′), through `corC_gen` | – |
+| ~~`H_MimuraSako`~~ | Mimura–Sako | **PROVED in Lean: `PaperIII.P23.H_MimuraSako_holds`** (every universe). Still used by the package proofs of Cor C (first clause) and Cor 3.19 (C′), through `corC_gen`; forms without it in §2d. | – |
 | `H_EJZ_EL` | EJZ10 Thm 1.1: (T) for EL_n(R), n ≥ 3, R finitely generated | expansion parts of Cors 6.3, 6.21 | Cor 6.2 expansion; Cor 7.5 |
-| `H_Lubotzky` | Lubotzky94 Prop 3.3.1: (T) implies expanders | expansion parts of Cors 6.3, 6.21; Thm 6.5 (SL_N, Sp_2N); §3.8: Cor 3.19 (expanders, `corQd_rel`) | Cor 6.2 expansion; Cor 7.5 |
+| ~~`H_Lubotzky`~~ | Lubotzky94 Prop 3.3.1: (T) implies expanders | **PROVED in Lean: `PaperIII.P23.H_Lubotzky_holds`** (the spectral form directly; Cheeger's inequality is not needed). Still used by the package proofs of the expansion parts of Cors 6.3, 6.21, Thm 6.5 and Cor 3.19 (`corQd_rel`); forms without it in §2d. | Cor 6.2 expansion; Cor 7.5 |
 | `H_SuperExp` | de la Salle19 Thm 1.4 + Lafforgue08 | Cor 6.2 expansion (expansion and super-expansion); Cor 7.5 (super-expansion, and the expander clause for the diameter bound) | – |
 | `H_LatticeT` | (T) for the lattices 𝒢(O_S): lattice property from Harder69 and Margulis91 Ch. I (cited, not quoted) and BP89 §0.6 (quoted); (T) from BHV08 Thms 1.4.15, 1.5.3, 1.7.1 and Prop 1.7.8 (quoted) | Thm 6.5 | – |
 | `H_RR` | Riemann–Roch dimension counts, with the finiteness of zeros and poles and the product formula (Stichtenoth; cited, not quoted) | Thm 6.5; Thm 7.1, including Lemmas 7.2 and 7.3 | – |
 | `H_LMR00` | Lubotzky–Mozes–Raghunathan | Cor 7.5 (the √s rate) | – |
-| `H_BassGuivarch` | Bass–Guivarc'h growth | – | Cor 6.22: the statement already assumes the growth degree |
+| `H_BassGuivarch` | Bass–Guivarc'h growth | – (not proved; no longer needed: `P23.cor_nilpotent_P23` is Cor 6.22 without it) | Cor 6.22: the statement already assumes the growth degree |
 | `H_Grigorchuk`, `H_GromovKondo` | Grigorchuk; Gromov–Kondo / Mendel–Naor cones | not referenced by any statement or proof | – |
 | ~~`H_VB`~~ | Prop 4.1 (BH II.10A.4 / Berestovskii) | **PROVED in Lean: `PaperIII.H_VB_holds : H_VB`.** It remains a formal argument of the frozen statements of `gammaHad_ge_VB_rel` and the eight `_had_rel` corollaries, 6.16(b), 6.22, the 6.2 expansion, 6.5, 7.1 and 7.5. H_VB-free forms of all of these are in `Proofs/Unconditional.lean`. Thms 5.3(a) and 6.17 use `H_VB_holds` directly. | its properness clause is unused by every consumer |
 
@@ -139,7 +177,7 @@ Each is a `def H_X : Prop` in `PaperIII/Hypotheses/`, whose docstring gives the 
 - Cor 6.22: virtual nilpotency.
 
 ## 4. Statement key
-For each statement: the paper item, its main.tex lines (in the version 4 source of the paper), the Lean statement, the Lean theorem proving it, and the file. Statements with "relative to" carry named hypotheses as formal arguments. Which of these the proof actually uses is in §2b and §3. `H_VB` is discharged everywhere by `H_VB_holds`; the H_VB-free forms are in `Proofs/Unconditional.lean`. Line numbers quoted in Lean docstrings refer to the version 2 source in the files of version 2, and to the version 3 source in the §3.8 files.
+For each statement: the paper item, its main.tex lines (in the version 4 source of the paper), the Lean statement, the Lean theorem proving it, and the file. Statements with "relative to" carry named hypotheses as formal arguments. Which of these the proof actually uses is in §2b and §3. `H_VB` is discharged everywhere by `H_VB_holds`; the H_VB-free forms are in `Proofs/Unconditional.lean`. Line numbers quoted in Lean docstrings refer to the version 2 source in the files of version 2, and to the version 3 source in the §3.8 files. In `P23`, the §3.8 references are to the version 3 source (the same lines in versions 4 and 5), `P23/CorNilpotent.lean` repeats the version 2 reference of the frozen Cor 6.22 statement, and the `P23` forms of the statements are listed in §2d.
 
 | Paper item | main.tex | Lean statement | Lean theorem | File (`PaperIII/Proofs/`) | Status |
 |---|---|---|---|---|---|
@@ -237,7 +275,8 @@ For each statement: the paper item, its main.tex lines (in the version 4 source 
 | Corollary 3.19, \|Q_d\| → ∞ and expanders | 532–534 | `stmt_corQd_rel` | `PaperIII.Aprime.corQd_rel` | `Aprime/CorBC.lean` | proved relative to (S4), (S5), Lubotzky |
 | Theorem 3.8 for any f.g. group with the fixed-point property (proof of 3.19) | 537–540 | `stmt_thmB_gen_rel` | `PaperIII.Aprime.thmB_gen` | `Aprime/CorBC.lean` | proved relative to Lytchak |
 | Corollary 3.10 for any infinite f.g. group with the fixed-point property (proof of 3.19) | 537–540 | `stmt_corC_gen_rel` | `PaperIII.Aprime.corC_gen` | `Aprime/CorBC.lean` | proved relative to Mimura–Sako |
-| Lemma 3.17 (Stein–Tits–Vaserstein) | 497–499 | — | — | — | named hypothesis `H_STV`; the paper's proof is not formalised |
+| Lemma 3.17 (Stein–Tits–Vaserstein) | 497–499 | `H_STV` (`Hypotheses/Aprime.lean`) | `PaperIII.P23.H_STV_holds` | `P23/STV.lean` (outside `PaperIII/Proofs/`) | proved (named hypothesis; not among the 94) |
+| (S6), kernels of reductions of Steinberg groups | 450 | `H_P2_kernel` (`Hypotheses/Aprime.lean`) | `PaperIII.P23.H_P2_kernel_holds` | `P23/S6Kernel.lean` (outside `PaperIII/Proofs/`) | proved (named hypothesis; not among the 94) |
 
 
 ## 4a. Encoding choices
@@ -303,6 +342,13 @@ These are needed by the formal proofs. The paper uses them implicitly, or cites 
   - In Cor 7.5 the optimality step uses the upper bound d(x, κx)² ≤ 4D² instead of the paper's exact 2D(D−1); the encoded clause needs only the bound.
   - In Thm 7.1, ω is built by counting rather than by the paper's explicit Ψ(δ).
 
+- **Library `P23` (proofs of five named hypotheses).**
+  - (S6), `H_P2_kernel`: lifts of the generators give a homomorphism `St_n(B/I) → St_n(B)/N`, `N` the normal closure of the roots with entries in `I`; composed with reduction it is the quotient map, so the kernel is `N`, for every `n`.
+  - Lemma 3.17, `H_STV`: the paper's proof, step by step; the products in the paper are handled by subgroups and closure induction.
+  - `H_MimuraSako`: the specialised form used by the paper is proved directly, without the Cayley-topology framework of MS19: the finite ℓ²-powers `M^{Γ/N_k}` with metric divided by `√|Γ/N_k|` (Hadamard), the action of `Γ` by right translation of coordinates, base point the coarse embedding; word lengths in `Γ/N_k` stabilise because `⋂ N_k = 1`; then an ultralimit along a nonprincipal ultrafilter.
+  - `H_PropT_finiteIndex`: the induced representation on `ℓ²(G/H; V)` through a cocycle of a section of `G → G/H`.
+  - `H_Lubotzky`: the right-regular representation on the zero-sum subspace of `ℓ²(Γ/N)`, a word-length bound for the Kazhdan set, and the energy identities give `γ_H ≤ 4K²|I|²/ε²` uniformly in `N`; the symmetry of the generating family is not needed. The file declares three instances on its own type synonym `E0T` (definitionally the standard submodule instances), so that the subspace can be fed to the Hilbert-space quantifier of `HasPropertyT`.
+
 ### Corrections to the earlier draft inventory (applied)
 The final proof audit listed 18 inaccuracies (A1–A18) in the draft of this inventory. All are corrected above. In summary:
 - A1, A9, A12: stale "pending" markers removed, since 5.3(a), 7.1 and 7.5 are proved.
@@ -324,20 +370,23 @@ The final proof audit listed 18 inaccuracies (A1–A18) in the draft of this inv
   - It was found by a prover during scoping, approved, applied, and re-audited.
 - Further additions: new statement files for the B+ and Extra items, each audited before freezing.
 - Frozen checksums of the definition, statement and hypothesis files are in `audit/FROZEN_STATEMENTS_SHA256SUMS`.
+- **Library `P23` (this version).** No frozen file changed. `P23` adds new files only; its statements `stmt_*_P23` are checked against the frozen ones as described in §2d, and the checksums of the `P23` files are in `audit/P23_SHA256SUMS`. Besides `P23/` and `P23.lean`, three package files changed: `lakefile.toml` (the `P23` library, in `defaultTargets`), `audit/check_all.sh` (it also scans and builds `P23` and runs `audit/AxiomsP23.lean`) and `scripts/env.sh` (it also passes `-DElab.async=false`, as the lakefile does).
 - Docstring-only edit after freezing: the docstring of `stmt_cor_dls_rel` in `Statements/Rel.lean` now quotes the v2 statement of Corollary 7.5 ("ω(s) ≥ c√s − C′ for constants c > 0 and C′ ≥ 0"), which the Lean statement matches. No Lean code changed; the frozen checksum was regenerated.
 - Docstring-only edit after freezing: in `Hypotheses/PropertyT.lean`, the quotation of the paper (main.tex l.827 in version 2, l.985 in version 3) was updated to the current citations (BP89 §0.6; BHV08 Thms 1.4.15, 1.5.3, 1.7.1 and Prop 1.7.8), and the 2009 sequel of Lafforgue mentioned in the `H_SuperExp` docstring is marked as paraphrased. No Lean code changed; the frozen checksum of that file was regenerated.
 - Docstring-only edit after freezing: the main.tex line references in the §3.8 files (`Defs/Steinberg.lean`, `Defs/Aprime.lean`, `Hypotheses/Aprime.lean`, `Statements/Aprime.lean`, `Statements/AprimeCor.lean`, `Proofs/Aprime/`) were remapped from a pre-release draft to the version 3 source. In `Hypotheses/Aprime.lean`, the docstring of `H_P1P2_exists` no longer mentions corollary forms, which do not exist, and a reference to a local folder outside the package was removed. No Lean code changed; the frozen checksums of the five frozen files among them (all but `Proofs/Aprime/`) were regenerated.
 
 ## 7. Trust base, checks and audits
 - **Toolchain:** Lean 4 v4.35.0 and Mathlib v4.35.0, pinned in `lean-toolchain` and `lake-manifest.json`.
-- **Axioms.** Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. `audit/check_all.sh` builds every module under `PaperIII/Proofs/` and imports all of them, then prints `#print axioms`:
+- **Axioms.** Every theorem depends only on `propext`, `Classical.choice` and `Quot.sound`. `audit/check_all.sh` builds every module under `PaperIII/Proofs/` and the library `P23`, and imports all of them, then prints `#print axioms`:
   - (a) for every theorem whose conclusion is a paper statement `stmt_*` (95 theorems);
-  - (b) for the headline theorems that do not conclude a `stmt_`: `H_VB_holds`, `Flg.flagDist_triangle`, `Flg.flagDist_metric`, every theorem of `Proofs/Unconditional.lean`, and the internal lemmas listed in §1 (26 theorems in all). The 13 theorems of §3.8 and the internal lemma `Aprime.finite_closure_graded` are also listed with their axioms by `audit/AxiomsAprime.lean`.
+  - (b) for the headline theorems that do not conclude a `stmt_`: `H_VB_holds`, `Flg.flagDist_triangle`, `Flg.flagDist_metric`, every theorem of `Proofs/Unconditional.lean`, the internal lemmas listed in §1, and (since this version) the five `P23.*_holds` theorems (31 theorems in all). The 13 theorems of §3.8 and the internal lemma `Aprime.finite_closure_graded` are also listed with their axioms by `audit/AxiomsAprime.lean`.
+  - (c) step 6: `audit/AxiomsP23.lean` prints the axioms of the 20 main theorems of `P23` (five `*_holds`, fifteen `*_P23`; the other theorems of `P23` are auxiliary lemmas) and checks, by `example`, that each `*_holds` theorem has exactly the package's hypothesis as its type.
 - **Forbidden constructs.** There is no `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by` or `decide +kernel`. Plain `decide` is used only on small finite facts. The only `set_option` affecting elaboration is `maxHeartbeats`, scoped to one theorem (`Algebra/CoarseThm.lean:158`). The nine files of `Proofs/Aprime/` also switch off the style linter `linter.unusedSectionVars`, which does not affect checking.
 - **Statements.** They are `def stmt_X : Prop` in `PaperIII/Statements/`.
   - Each was audited for faithfulness against the paper, in four statement audits: 68 core statements, 11 B+ statements, 2 Extra statements and 13 statements of §3.8 (version 3), 94 in total.
   - They are frozen by checksums (`audit/FROZEN_STATEMENTS_SHA256SUMS`).
   - The only post-audit mathematical correction is the empty-space fix in §3: `Nonempty` added to the fixed-point property and to Cor C. It was found by a prover during scoping, logged, and re-audited.
+- **Library `P23`.** Three successive audits by an independent auditor (together covering statement faithfulness, literal identity of the discharged hypotheses with the package's, vacuity and degeneracy of the proofs, axioms, and the text of this inventory before its merge) found no problem in the Lean code or the mathematics; their wording corrections are applied. After them, one docstring line of `P23/Unconditional.lean` and one of `P23/STV.lean` were reworded; no Lean code changed. A further fresh check of this merged inventory against the code found no problem in the code, the checksums or the checker; its wording corrections are applied. The step 2b listing shows the three instances of `P23/Lubotzky.lean` on its own type `E0T` (§5).
 - **Proofs.** They were audited for vacuity, i.e. whether a proof closes only through an encoding degeneracy: three independent proof audits (30, 29 and 39 theorems) of the version 2 theorems. No verdict was WEAK-ENCODING or VACUOUS. For §3.8, the faithfulness audit of the 13 statements found that none is vacuous and that no named hypothesis implies the conclusion.
 
-**Status:** 91 of the 94 statements are proved. The three not proved are the *unconditional* forms of Thms A, B and C. These rest on deep published theorems, so their hypothesis-relative forms are proved instead (§2b).
+**Status:** 91 of the 94 statements are proved. The three not proved are the *unconditional* forms of Thms A, B and C. These rest on deep published theorems, so their hypothesis-relative forms are proved instead (§2b). Six named hypotheses are proved (`H_VB`, and the five of `P23`), and the library `P23` proves 15 of the statements with fewer named hypotheses (§2d).
