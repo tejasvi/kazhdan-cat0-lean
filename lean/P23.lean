@@ -6,3 +6,9 @@ import P23.Lubotzky
 import P23.Unconditional
 import P23.UnconditionalLub
 import P23.CorNilpotent
+import P23.HellyMain
+import P23.UnconditionalHelly
+import P23.EJZMain
+import P23.UnconditionalEJZ
+import P23.GSMain
+import P23.UnconditionalGS

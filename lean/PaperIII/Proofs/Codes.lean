@@ -23,7 +23,7 @@ import PaperIII.Proofs.Codes.HadRel
 import PaperIII.Proofs.Codes.Nilpotent
 import PaperIII.Proofs.Codes.HadRel2
 import PaperIII.Proofs.Codes.HadRel3
-/-! # Proofs, group Codes (root file; the Codes proof agent adds its imports here only)
+/-! # Proofs, group Codes (root file)
 
 * `Codes/Fourier.lean` (L4): `γ_H` of abelian Cayley graphs from characters (`γ_H = 1/(1 − λ₂)`).
 * `Codes/Bilinear.lean`: Lemma 5.4 (`lem_bilinear`).

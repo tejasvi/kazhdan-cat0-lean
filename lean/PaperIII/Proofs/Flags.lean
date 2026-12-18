@@ -25,4 +25,4 @@ import PaperIII.Proofs.Flags.HVB
 import PaperIII.Proofs.Unconditional
 import PaperIII.Proofs.Flags.CorBridge
 import PaperIII.Proofs.Flags.CorDLS
-/-! # Proofs, group Flags (root file; the Flags proof agent adds its imports here only) -/
+/-! # Proofs, group Flags (root file) -/

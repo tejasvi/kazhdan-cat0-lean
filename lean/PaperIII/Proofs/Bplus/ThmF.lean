@@ -7,7 +7,7 @@ import PaperIII.Proofs.CAT0
 # B+ phase 2: Theorem 5.13 (`thm:F`, extrapolation for every CAT(0) space)
 
 Assembly of the analytic skeleton (`Bplus.thmF_core_i`, `thmF_core_ii`) with the CAT(0) library
-of a prover (`Proofs/CAT0`):
+`Proofs/CAT0`:
 * `log_centring`: for the barycentre `β` of `z` and `F = Log_β ∘ z`, `|F u| ≤ 𝔼_v d_T(F u, F v)`
   (first variation `CAT0.sum_dist_cos_le_zero` and the cone formula `CAT0.tanDist_Log_Log`;
   `d_T(Fu,Fv) ≥ |Fu| − |Fv| cos ∠`); this replaces "5.16 in `T_βX`" (audit §5.1);

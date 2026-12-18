@@ -49,7 +49,7 @@ import PaperIII.Proofs.Algebra.CoarseLift
 import PaperIII.Proofs.Algebra.CoarseAux
 import PaperIII.Proofs.Algebra.CoarseThm
 import PaperIII.Proofs.Algebra.CoarseMain
-/-! # Proofs, group Algebra (root file; the Algebra proof agent adds its imports here only)
+/-! # Proofs, group Algebra (root file)
 
 * `Algebra/Transitivity`: L3, transitivity of `G_W` and of `SL_ι(F)` on nonzero vectors.
 * `Algebra/RandomSubspace`: L3, `𝔼 dim(A ∩ gB)` for a group transitive on `V ∖ 0`.

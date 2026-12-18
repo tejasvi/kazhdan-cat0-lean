@@ -3,7 +3,7 @@ import PaperIII.Proofs.Bplus.ConeIneq
 import PaperIII.Proofs.Codes.ThmD
 import PaperIII.Statements.SecBplus
 /-!
-# B+ phase 2 assemblies (a prover): `stmt_bary`, Lemma 5.16, Lemma 5.14, Theorem 6.16(b)
+# B+ phase 2 assemblies: `stmt_bary`, Lemma 5.16, Lemma 5.14, Theorem 6.16(b)
 
 * `bary : stmt_bary` — existence, uniqueness, variance inequality and the `W₁` consequence
   (`Bplus.exists_isMin_sqSum`, `isMin_sqSum_unique`, `variance_sqSum`, `card_mul_dist_le_sum`);

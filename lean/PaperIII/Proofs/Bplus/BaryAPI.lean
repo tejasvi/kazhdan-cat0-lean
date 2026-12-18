@@ -13,7 +13,7 @@ predicate `IsBarycentre z β` of `Defs/CAT0.lean` (`β` minimises `y ↦ 𝔼_v 
   isometric action is fixed by every `T h`.
 
 The first-order condition `∑_v d(β, z_v) cos ∠_β(x, z_v) ≤ 0` is `CAT0.sum_dist_cos_le_zero`
-(a prover, `Proofs/CAT0/BaryFV.lean`). The underlying `sqSum` forms are in
+(`Proofs/CAT0/BaryFV.lean`). The underlying `sqSum` forms are in
 `Proofs/Bplus/Bary.lean` and `Proofs/Bplus/BridgeB.lean`.
 -/
 
