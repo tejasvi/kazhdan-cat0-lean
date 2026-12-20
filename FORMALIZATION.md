@@ -17,10 +17,14 @@ This file is the detailed inventory of the Lean formalization of the paper "A re
 - **Internal lemmas.** Lemma 3.4 (`ThmA.lemma_nilpotent`), Prop 3.7 for 𝒞_n (`Sec3.prop_uniform`), Lemma 7.2 (`AuxFFProof.degree_lemma_i`, `degree_lemma_ii`) and Lemma 7.3 (`AuxFFProof.coarse_lift`, `finite_lifts`) are proved as lemmas inside the proofs of Thms 3.5, 3.8 and 7.1. They are not among the 94 statements, and their axioms are checked by `audit/check_all.sh`.
 - **New in version 3: §3.8 (Theorem 3.13 = Theorem A′ to Corollary 3.19).** These 13 statements are proved relative to named hypotheses: the inputs (S1)–(S6) of the preprints [OpenAIper, OpenAIrf], Lemma 3.17 (`H_STV`), Lemma 3.3 (`H_Helly`), and, for property (T) of Δ₂ only, `H_PropT_finiteIndex` (BHV08 Thm 1.7.1). Corollary 3.19 also uses the existing `H_LytchakUltralimit`, `H_MimuraSako` and `H_Lubotzky`.
   - **The Lean code does not construct the algebra R of [OpenAIper, OpenAIrf].** Apart from the instance below, the §3.8 statements quantify over every algebra satisfying the stated inputs, or, for the general forms of Thm 3.8 and Cor 3.10, over every finitely generated group with the fixed-point property. The instance for the preprints' algebra (`stmt_thmAprime_inst_rel`) is proved relative to the closed existential hypothesis `H_P1P2_exists`, which states that such an algebra exists.
-  - Remark 3.21 (every prime) is not formalised.
-- **Version 4 of the paper** adds Sections 6.9 and 6.10, which are not formalised. That release left the Lean code of version 3 unchanged; in this file it changed only the line numbers in §4, for statements after Section 6, and the lists in §1 and §2c. The present release adds the library `P23` (below).
+  - Remark 3.21 (every prime) is formalised in the library `P3AllPrimes` (§2f), relative to the results of Douglas and Mghirbi [DM26] as named premises.
+- **Version 4 of the paper** added Sections 6.9 and 6.10. That release left the Lean code of version 3 unchanged; in this file it changed only the line numbers in §4, for statements after Section 6, and the lists in §1 and §2c. Version 3 of this record added the library `P23` (below).
 - **Published inputs.** Deep published theorems enter only as **named, cited hypotheses** (`def H_X : Prop`), never as axioms. Nine of them are themselves **proved** in Lean: `H_VB` (Prop 4.1: the vector building is a Hadamard space; `H_VB_holds`), and the eight hypotheses of the library `P23` below.
-- **New in this release (version 4 of this record):** Theorem 3.5 (A) and Corollary 3.10 (C) are proved without named hypotheses; the named hypotheses `H_Helly`, `H_EJZ` and `H_GS` are proved; 93 of the 94 statements are proved. **The library `P23`** (folder `P23/`, root module `P23.lean`; built by a plain `lake build`) came with version 3 of this record, with the first five items below; the last three are new in this release. It proves eight more named hypotheses exactly as stated, with the standard axioms only:
+- **New in this release (version 5 of this record): two new libraries.** Version 5 of the paper changes only Section 6.10, the introduction and the bibliography; the line numbers of the paper cited below are the same in versions 4 and 5.
+  - **`P3Tripod`** (folder `P3Tripod/`, root `P3Tripod.lean`; §2e): Section 6.9 (tripod-free targets of low dimension). The Izeki–Nayatani Poincaré bound (8), Lemmas 6.32 and 6.33 and Remark 6.36 are proved; Lemmas 6.30 and 6.31 and Theorem 6.29 are proved relative to premises on spaces of directions, which the statements list; Lemmas 6.34 and 6.35 are proved in part. 9 statements, all proved, with no named hypothesis `H_X` and no extra axiom (the premises on spaces of directions are hypotheses of the statements).
+  - **`P3AllPrimes`** (folder `P3AllPrimes/`, root `P3AllPrimes.lean`; §2f): Remark 3.21 (every prime): Theorem 3.13 (A′) over `F_p` for every prime `p`, for `Γ_p = St_12(R_p)` and `G_p`, formalized relative to the results of Douglas and Mghirbi [DM26] as named premises. With the proofs of `H_Helly`, `H_STV`, `H_P2_kernel` and `H_PropT_finiteIndex` in `P23`, the form `P3AllPrimes.rem_allprimes` rests on these premises alone. 7 statements, all proved. The phase and cycle lemmas are proved for every modulus `L`, odd or not, as the Remark asserts.
+  - Neither library changes a frozen statement or any file of `PaperIII`, `ThmA` or `P23`.
+- **New in version 4 of this record:** Theorem 3.5 (A) and Corollary 3.10 (C) are proved without named hypotheses; the named hypotheses `H_Helly`, `H_EJZ` and `H_GS` are proved; 93 of the 94 statements are proved. **The library `P23`** (folder `P23/`, root module `P23.lean`; built by a plain `lake build`) came with version 3 of this record, with the first five items below; the last three are new in version 4. It proves eight more named hypotheses exactly as stated, with the standard axioms only:
   - `H_P2_kernel`, the input (S6) of §3.8 (`P23.H_P2_kernel_holds`);
   - `H_STV`, the paper's Lemma 3.17, by the paper's own proof (`P23.H_STV_holds`);
   - `H_MimuraSako`, in every universe (`P23.H_MimuraSako_holds`);
@@ -90,8 +94,9 @@ This file is the detailed inventory of the Lean formalization of the paper "A re
 | Cor 3.19 (B′, C′, expanders) | `thmBprime_rel`, `corCprime_rel`, `corQd_rel`; general forms `thmB_gen`, `corC_gen`; `P23.thmBprime_P23`, `P23.corCprime_P23`, `P23.corQd_P23`, `P23.corC_gen_P23`, `P23.thmBprime_P23H`, `P23.corCprime_P23H` | the Thm 3.13 hypotheses, Lytchak (dimension bound), Mimura–Sako, Lubotzky; **P23 forms: B′: (S1)–(S5), Helly, Lytchak, and (S1)–(S5), Lytchak; C′: (S1)–(S5), Helly, and (S1)–(S5); expanders: (S4), (S5); general Cor 3.10: none** |
 
 ## 2c. Not formalised
-- Sections 6.9 and 6.10 (tripod-free targets of low dimension; spheres of directions), new in version 4 of the paper: Theorems 6.29, 6.38, 6.41 and 6.46 and the other results there.
-- Remark 3.21 (every prime), and Remark 3.20.
+- Section 6.10 (spheres of directions): Theorems 6.41 and 6.46 and the other results there.
+- In Section 6.9: Lemma 6.37, Theorem 6.38, Corollary 6.39 and Remark 6.40 (spherical lunes); and the parts of Theorem 6.29 and Lemmas 6.30, 6.31, 6.34 and 6.35 listed in §2e as not formalised.
+- Remark 3.20.
 - Thm 5.3(b) (Alexandrov embedding);
 - Thm 5.10 (Markov type);
 - Cor 6.8 (AG codes / Garcia–Stichtenoth tower);
@@ -150,6 +155,101 @@ Notes.
 - The proof of `P23.cor_nilpotent_P23` is a copy of the proof of `cor_nilpotent_rel_of_polygrowth` with the two premises removed; an `example … := rfl` checks `stmt_cor_nilpotent_rel = (H_BassGuivarch → H_VB.{0,0} → stmt_cor_nilpotent_P23)`.
 - `stmt_cor_ff_expansion_rel` and `stmt_cor_dls_rel` also list `H_Lubotzky`, but it is formally redundant there; `cor_ff_expansion_core` and `cor_dls_of` already avoid it.
 - `H_BassGuivarch` itself is not proved; after `P23` no statement needs it.
+
+## 2e. The library `P3Tripod`: Section 6.9, tripod-free targets of low dimension
+Definitions and statements are in `P3Tripod/Spec.lean`; the theorems `P3Tripod.X : stmt_X` are collected in
+`P3Tripod/Main.lean`, and `audit/AxiomsP3Tripod.lean` prints their axioms. The library imports only Mathlib.
+
+| Paper item | main.tex | Lean statement | Lean theorem | File | Status |
+|---|---|---|---|---|---|
+| Eq. (8): `γ(G,X) ≤ 2γ_H(G)/(1 − δ(X))` if `δ(X) < 1` | 1323–1325 | `stmt_IN_delta` | `P3Tripod.in_delta` | `P3Tripod/INDelta.lean` | proved |
+| Lemma 6.30 (`lem:tcred`), tangent-cone reduction | 1349–1351 | `stmt_lem_tcred` | `P3Tripod.lem_tcred` | `P3Tripod/TCRed.lean` | proved relative to the interface `TangentDirData` |
+| Lemma 6.31 (`lem:polar`), polar decomposition | 1357–1363 | `stmt_lem_polar` | `P3Tripod.lem_polar` | `P3Tripod/Polar.lean` | proved relative to the interface `PolarDirData` |
+| Lemma 6.32 (`lem:MS`), `β(w) ≤ cos²(ε/2)` under `(H_ε)` | 1375–1377 | `stmt_lem_MS` | `P3Tripod.lem_MS` | `P3Tripod/MotzkinStraus.lean` | proved (with the Motzkin–Straus bound for triangle-free graphs) |
+| Lemma 6.33 (`lem:circle`), circles of length `≥ 2π` are D-trivial | 1383–1385 | `stmt_lem_circle` | `P3Tripod.lem_circle` | `P3Tripod/Winding.lean`, `CircleRamp.lean`, `Circle.lean` | proved |
+| Lemma 6.34 (`lem:dim1`) | 1391–1393 | `stmt_lem_dim1_cases` | `P3Tripod.lem_dim1_cases` | `P3Tripod/Dim1.lean`, `Main.lean` | in part: the model spaces (arcs of length `< 2π`, pairs of short arcs at distance `π`) are D-trivial |
+| Lemma 6.35 (`lem:Heps`) | 1403–1405 | `stmt_lem_Heps` | `P3Tripod.lem_Heps` | `P3Tripod/Heps.lean` | in part (see below) |
+| Remark 6.36 (`rem:otherdim`) | 1419–1421 | `stmt_rem_otherdim` | `P3Tripod.rem_otherdim` | `P3Tripod/OtherDim.lean` | proved: subsets of Hilbert spheres and spherical joins of D-trivial spaces are D-trivial |
+| Theorem 6.29 (`thm:tripodfree`), (a) and (b) | 1334–1341 | `stmt_thm_tripodfree` | `P3Tripod.thm_tripodfree` | `P3Tripod/ThmTripod.lean`, `Main.lean` | proved relative to premises on spaces of directions (below) |
+
+Encoding.
+- A finitely supported probability measure is a list of points with nonnegative weights summing to `1`
+  (`FinProb`). `D(w)` (`dInv`) and `δ(μ)` (`inDeltaMu`) are infima over maps into `ℝ^n`; maps into a general
+  Hilbert space reduce to these by their Gram matrices. As in the paper, the angle (resp. Lipschitz) constraints are
+  imposed only between atoms of positive weight, so both quantities depend only on the measure. `δ(X)` (`inDelta`)
+  is the supremum of `δ(μ)` over measures with a barycentre; a Hadamard space is a complete geodesic space with the
+  CN inequality. `γ` and `γ_H` follow the conventions of Section 2.
+- Spaces of directions enter through two interface structures, whose fields are the properties the proofs use:
+  `TangentDirData b` (a type of directions at `b` with the first-variation inequality at a barycentre for every
+  direction, and the cone comparison (4), written (2.4) elsewhere in this file) and `PolarDirData d v` (the
+  first-variation inequality at a maximiser `v` of the balance function, and the angle comparison of a CAT(1)
+  space). They are hypotheses of Lemmas 6.30 and 6.31; nothing in Lean ties them to the actual spaces of
+  directions, and the record's `PaperIII` library proves
+  related facts only for uniform measures and geodesic directions.
+- Theorem 6.29 assumes, for every `b ∈ X`, interface data at `b` with `(H_ε)` and, for every balanced measure, a
+  maximiser of the balance function with D-trivial polar data (in (b): on an isometric extension, standing for an
+  ultrapower, and for every admissible `ε`). In the paper these come from compactness or ultrapowers, Lemma 6.34,
+  Lemma 6.35 and the dimension bound. The hypotheses `gdim X ≤ 3`, compactness of `S_b X`, `(H_ε)` on
+  `S_v(S_b X)` and the bound on the number of directions in (a), and the `η`-tripod inequality on `X` in (b), do not
+  occur in the Lean statement; the conclusions are the paper's.
+- Not formalised in this library: the first-variation and density arguments on `S_b X` and `S_v Σ`; CAT(1) angle
+  comparison; existence of maximisers; ultrapowers of CAT(1) spaces; bounds on geometric dimension; the "no
+  branching" and classification steps of Lemma 6.34; the embeddings of cones into ultralimits of rescalings in
+  Lemma 6.35 (proved there: the `η`-tripod inequality passes to subsets, rescalings and limits of distances along an
+  ultrafilter, and it forces `(H_ε)` on a space whose Euclidean cone satisfies it).
+- The suspensions `S⁰ * S^1_L` of Remark 6.36 follow from `rem_otherdim` and `lem_circle`.
+
+## 2f. The library `P3AllPrimes`: Remark 3.21, every prime
+Statements and the named premises taken from [DM26] are in `P3AllPrimes/Spec.lean`; the theorems are collected in
+`P3AllPrimes/Main.lean`, and `audit/AxiomsP3AllPrimes.lean` prints their axioms. The library imports `PaperIII`
+(the §3.8 development, whose characteristic-free lemmas it reuses) and, for the last two rows, `P23`.
+
+[DM26]: S. Douglas and N. Mghirbi, *Finitely presented infinite p-groups for every prime*, Zenodo, version 1.0.1,
+30 October 2026, doi:10.5281/zenodo.23791059. **The Lean code does not construct the algebra `R_p` of [DM26].**
+The statements quantify over every prime `p` and every unital `F_p`-algebra `R` with word data `(X, cls)`
+satisfying the premises; the instance for `R_p` is proved relative to the closed premise `H_DM_exists p`, which
+states that such an algebra exists.
+
+| Paper item | main.tex | Lean statement | Lean theorem | File | Premises |
+|---|---|---|---|---|---|
+| Lemma 3.14 over `F_p`, every modulus `L` | 459–461 | `stmt_lem_phase_p` | `P3AllPrimes.lem_phase_p` | `P3AllPrimes/WordBasisP.lean`, `PhaseP.lean` | `H_DM_basis` |
+| Lemma 3.15 over `F_p`, every modulus `L` | 473–475 | `stmt_lem_cycle_p` | `P3AllPrimes.lem_cycle_p` | `P3AllPrimes/UnitriP.lean`, `CycleP.lean` | `H_DM_basis`, `H_P2_central`, `H_DM_group` |
+| Lemma 3.16 over `F_p` | 481–483 | `stmt_lem_walks_p` | `P3AllPrimes.lem_walks_p` | `P3AllPrimes/WalksP.lean` | `H_DM_basis` |
+| Proposition 3.18 over `F_p` | 516–518 | `stmt_prop_fpindex_p` | `P3AllPrimes.prop_fpindex_p` | `P3AllPrimes/FPIndexP.lean` | `H_STV`, `H_P2_kernel`, `H_DM_basis`, `H_P2_finite`, `H_DM_group` |
+| Remark 3.21 | 553–584 | `stmt_rem_allprimes_rel` | `P3AllPrimes.rem_allprimes_rel` | `P3AllPrimes/AllPrimesOf.lean`, `Main.lean` | the [DM26] premises, `H_Helly`, `H_STV`, `H_P2_kernel`, `H_PropT_finiteIndex` |
+| Remark 3.21 | 553–584 | `stmt_rem_allprimes` | `P3AllPrimes.rem_allprimes` | `P3AllPrimes/Main.lean` | **the [DM26] premises only** |
+| Remark 3.21 for `R_p` | 553–584 | `stmt_rem_allprimes_inst` | `P3AllPrimes.rem_allprimes_inst` | `P3AllPrimes/Main.lean` | `H_DM_exists p` only |
+
+The conclusion (`AllPrimesConcl`) is that of the Remark together with the analogues of the other conclusions of
+Theorem 3.13: `Γ_p` and `G_p` are infinite, finitely presented and residually finite and have property (T); `Γ_p`
+is periodic; `G_p` is residually-`p` and every element has `p`-power order; and both fix a point in every isometric
+action on a nonempty complete CAT(0) space of finite geometric dimension. Here `G_p` is `Delta2 cls`, the kernel of
+`St_12(R) → St_12(R/R_{≥1})`, and `R/R_{≥1} = F_p` under (S1).
+
+Named premises from [DM26] (each quotes its source in its docstring; none is an axiom):
+
+| Premise | Content | Source in [DM26] |
+|---|---|---|
+| `H_DM_basis cls p` | (S1) over `F_p`: finite alphabet, presentation by equal-length relations and zero words, the nonzero classes of words form an `F_p`-basis, grading by length | Lemma 2.1, Proposition 8.1(a) and the paragraph after it |
+| `H_DM_phase cls` | (S2) with unbounded moduli: for every `L₀` a modulus `L ≥ L₀` with phases (`IsPhase`); `L` need not be odd or prime to `p` | Definition 8.2, Lemma 8.3 (moduli `L_0 L_1 ⋯ L_d`), Corollary 8.5 |
+| `H_P2_central R` | (S3): `J_r(R)` central in `St_r(R)` for `r ≥ 6` (the statement of `PaperIII`, for `R_p`) | Proposition 6.3, with Proposition 8.1(b) |
+| `H_P2_finite cls` | (S4): finite truncations separating `St_12(R)` (the statement of `PaperIII`, for `R_p`) | Proposition 8.15 |
+| `H_DM_group cls p` | (S5) with `p`: `Γ_p` infinite, finitely presented, periodic, with (T); `G_p` of finite index, infinite, finitely presented, residually finite, every element of `p`-power order | Theorem B and its proof, Corollary 8.16 |
+| `H_DM_exists p` | an algebra with the five premises above exists | Proposition 8.1 and the results above |
+
+Notes.
+- For `p = 2`, `H_DM_basis cls 2` and `H_DM_group cls 2` coincide with `H_P2_basis cls` and `H_P1P2_group cls`, and
+  `H_P2_phase cls` implies `H_DM_phase cls` (the two identities hold by definition, `Iff.rfl`).
+- Allowing `p ∣ L` is needed to use the moduli `L_0 ⋯ L_d` of [DM26, Lemma 8.3] directly, as the Remark does
+  (oddness is dropped as well, as the Remark allows): for odd `p` these moduli may be divisible by `p` (for
+  `p = 3`, `L_j = 2^{h_j+1} + 1` is divisible by 3 when `h_j` is even; [DM26, Remark 8.7] shows how to avoid this,
+  but the premise does not assume it). The record's proof of Lemma 3.14 over `F₂`
+  (`PaperIII/Proofs/Aprime/Phase.lean`, `natCast_odd`) used `L · 1 = 1` for odd `L`; `PhaseP` uses instead the
+  paper's degree-0 argument, which needs no condition on `L`.
+- In the Remark, characteristic `p` enters, besides `R_0`, `A_N`, `G_p` and the element orders, only through
+  `(I + X)^{p^a} = I` (Lemma 3.15) and the finiteness of the orders of the elements of `S_L`. The Lean proof of
+  Lemma 3.15 over `F_p` (`UnitriP`) uses instead a finiteness argument over the finite ring `F_p` that does not
+  depend on the characteristic.
 
 ## 3. Named hypotheses: the published theorems used as inputs
 Each is a `def H_X : Prop` in `PaperIII/Hypotheses/`, whose docstring gives the citation and quotes the source statement. The exceptions: the Riemann–Roch dimension counts (`H_RR`, which also contains the finiteness of zeros and poles and the product formula) and the Bass–Guivarc'h growth estimate are cited but not quoted, and in `H_LatticeT` Harder69 and Margulis91 are cited for the lattice property without quotation, next to the quoted BP89 §0.6. Faithfulness was audited in the statement audit and in a separate degenerate-case sweep. **None is an axiom.** A result that uses one takes it as an explicit argument. Each is stated in the form in which the paper uses it. Where that form is a special case or a combination of the quoted statements, as for property (T) of 𝒢(O_S), super-expansion, or Lubotzky's proposition combined with the discrete Cheeger inequality, the step from the sources to the Lean proposition is checked by hand, not in Lean (for `H_Lubotzky` this no longer matters: the Lean proposition itself is proved, §2d).
@@ -403,7 +503,7 @@ The final proof audit listed 18 inaccuracies (A1–A18) in the draft of this inv
 
 ## 7. Trust base, checks and audits
 - **Toolchain:** Lean 4 v4.35.0 and Mathlib v4.35.0, pinned in `lean-toolchain` and `lake-manifest.json`.
-- **How this release was checked:** every module (`PaperIII`, `ThmA`, `P23`) was compiled from source with `lean`
+- **How this release was checked:** every module (`PaperIII`, `ThmA`, `P23`, `P3Tripod`, `P3AllPrimes`) was compiled from source with `lean`
   in dependency order into an empty build directory, with the lakefile's options and the pinned Mathlib, and the
   checker's steps 1, 2, 2b, 4, 5 and 6 below were run on the result; `lake` itself was not run for this release
   (a full clean `lake build` and `audit/check_all.sh` were last run on the version of 2026-12-14).
@@ -418,5 +518,6 @@ The final proof audit listed 18 inaccuracies (A1–A18) in the draft of this inv
   - The only post-audit mathematical correction is the empty-space fix in §3: `Nonempty` added to the fixed-point property and to Cor C. It was found during scoping, logged, and re-audited.
 - **Library `P23`.** Three successive independent audits (together covering statement faithfulness, literal identity of the discharged hypotheses with the package's, vacuity and degeneracy of the proofs, axioms, and the text of this inventory before its merge) found no problem in the Lean code or the mathematics; their wording corrections are applied. After them, one docstring line of `P23/Unconditional.lean` and one of `P23/STV.lean` were reworded; no Lean code changed. A further fresh check of this merged inventory against the code found no problem in the code, the checksums or the checker; its wording corrections are applied. The step 2b listing shows the three instances of `P23/Lubotzky.lean` on its own type `E0T` (§5). These audits predate the `H_Helly` part (`P23/Helly/`, `P23/HellyMain.lean`, `P23/UnconditionalHelly.lean`). A separate fresh audit of that part (literal identity of `H_Helly_holds` with the package's `H_Helly`, soundness and non-vacuity of the cubical Sperner lemma and of the proof, the 8 restatements, axioms, and this inventory) found no problem in the Lean code or the mathematics; its corrections to this text are applied. The step 2b listing also shows the two decidability instances of `P23/Helly/Kuhn.lean` on its internal predicates. Separate fresh audits of the `H_EJZ` part (`P23/EJZ/`, `P23/EJZMain.lean`, `P23/UnconditionalEJZ.lean`) and of the `H_GS` part (`P23/GS/`, `P23/GSMain.lean`, `P23/UnconditionalGS.lean`, with `thmA_holds` and `corC_holds`, proved without named hypotheses) found no problem in the Lean code or the mathematics; the `H_GS` audit included a kernel re-check of all `PaperIII`, `ThmA` and `P23` constants behind `thmA_holds` and `corC_holds` (Mathlib itself was not re-checked); their corrections to this text are applied. The step 2b listing also shows the four instances `Mul`, `One`, `Inv`, `Group` of `P23/GS/Fox.lean` on its own auxiliary type `Fox.Cr` (the semidirect product used to build the Fox derivatives).
 - **Proofs.** They were audited for vacuity, i.e. whether a proof closes only through an encoding degeneracy: three independent proof audits (30, 29 and 39 theorems) of the version 2 theorems. No verdict was WEAK-ENCODING or VACUOUS. For §3.8, the faithfulness audit of the 13 statements found that none is vacuous and that no named hypothesis implies the conclusion.
+- **Libraries `P3Tripod` and `P3AllPrimes`.** `audit/AxiomsP3Tripod.lean` and `audit/AxiomsP3AllPrimes.lean` print the axioms of their 9 and 7 main theorems (all `propext`, `Classical.choice`, `Quot.sound`) and check, by `example`, that each theorem has exactly its statement as type. Each library's statements were audited for faithfulness by a fresh audit, including non-vacuity probes in Lean (for Theorem 6.29, the plane satisfies all hypotheses of (a) and (b)); for `P3Tripod` the audit led to the support-only constraints in `dInv` and `inDeltaMu` and to the present docstrings, which were re-audited. A fresh proof audit of both libraries (builds, axioms, composition of the main theorems, the `P23` discharges, absence of encoding degeneracies, released files unchanged) found no problem in the Lean code; its documentation corrections are applied. `audit/check_all.sh` does not cover these two libraries: their forbidden-token scan was run separately, and the two axiom files check their theorems. `P3AllPrimes/UnitriP.lean` switches off the style linter `linter.unusedSectionVars`, as the files of `Proofs/Aprime/` do.
 
-**Status:** 93 of the 94 statements are proved. The one not proved is the form of Theorem B *without named hypotheses*, which rests on Lytchak's dimension bound for ultralimits; it is proved relative to that bound alone (§2d). Nine named hypotheses are proved (`H_VB`, and the eight of `P23`); with them, the library `P23` proves 19 of the frozen statements with fewer named hypotheses, Theorem A and Corollary C among them with none (§2d).
+**Status:** 93 of the 94 statements are proved. The one not proved is the form of Theorem B *without named hypotheses*, which rests on Lytchak's dimension bound for ultralimits; it is proved relative to that bound alone (§2d). Nine named hypotheses are proved (`H_VB`, and the eight of `P23`); with them, the library `P23` proves 19 of the frozen statements with fewer named hypotheses, Theorem A and Corollary C among them with none (§2d). The libraries `P3Tripod` (Section 6.9, §2e) and `P3AllPrimes` (Remark 3.21, §2f) prove all of their 9 and 7 statements.

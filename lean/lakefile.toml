@@ -1,6 +1,6 @@
 name = "thma"
 version = "0.1.0"
-defaultTargets = ["ThmA", "PaperIII", "P23"]
+defaultTargets = ["ThmA", "PaperIII", "P23", "P3Tripod", "P3AllPrimes"]
 
 [leanOptions]
 autoImplicit = false
@@ -24,3 +24,12 @@ name = "PaperIII"
 # (2026-12-14); see FORMALIZATION.md.
 [[lean_lib]]
 name = "P23"
+
+# Paper version 5, Section 6.9 (tripod-free targets of low dimension); see FORMALIZATION.md §2e.
+[[lean_lib]]
+name = "P3Tripod"
+
+# Paper version 5, Remark 3.21 (every prime), relative to the results of Douglas and Mghirbi; see
+# FORMALIZATION.md §2f.
+[[lean_lib]]
+name = "P3AllPrimes"
