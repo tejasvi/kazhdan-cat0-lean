@@ -1,6 +1,6 @@
 name = "thma"
 version = "0.1.0"
-defaultTargets = ["ThmA", "PaperIII", "P23", "P3Tripod", "P3AllPrimes"]
+defaultTargets = ["ThmA", "PaperIII", "P23", "P3Tripod", "P3AllPrimes", "P3Extra", "P3Heis", "P3AG", "P3More"]
 
 [leanOptions]
 autoImplicit = false
@@ -33,3 +33,20 @@ name = "P3Tripod"
 # FORMALIZATION.md §2f.
 [[lean_lib]]
 name = "P3AllPrimes"
+
+# Lemma 2.1(iii) and Theorem 6.14(ii); see FORMALIZATION.md §2g.
+[[lean_lib]]
+name = "P3Extra"
+
+# Corollary 6.22, second assertion (the Heisenberg group); see FORMALIZATION.md §2h.
+[[lean_lib]]
+name = "P3Heis"
+
+# Corollary 6.8 (algebraic-geometry codes), relative to Riemann-Roch and the Garcia-Stichtenoth tower; see
+# FORMALIZATION.md §2i.
+[[lean_lib]]
+name = "P3AG"
+
+# Proposition 3.7 in general and the first inequality of Lemma 7.2(i); see FORMALIZATION.md §2j.
+[[lean_lib]]
+name = "P3More"

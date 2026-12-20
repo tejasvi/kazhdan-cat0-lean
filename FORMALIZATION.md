@@ -20,7 +20,13 @@ This file is the detailed inventory of the Lean formalization of the paper "A re
   - Remark 3.21 (every prime) is formalised in the library `P3AllPrimes` (§2f), relative to the results of Douglas and Mghirbi [DM26] as named premises.
 - **Version 4 of the paper** added Sections 6.9 and 6.10. That release left the Lean code of version 3 unchanged; in this file it changed only the line numbers in §4, for statements after Section 6, and the lists in §1 and §2c. Version 3 of this record added the library `P23` (below).
 - **Published inputs.** Deep published theorems enter only as **named, cited hypotheses** (`def H_X : Prop`), never as axioms. Nine of them are themselves **proved** in Lean: `H_VB` (Prop 4.1: the vector building is a Hadamard space; `H_VB_holds`), and the eight hypotheses of the library `P23` below.
-- **New in this release (version 5 of this record): two new libraries.** Version 5 of the paper changes only Section 6.10, the introduction and the bibliography; the line numbers of the paper cited below are the same in versions 4 and 5.
+- **New in this release (version 6 of this record): four new libraries.**
+  - **`P3Extra`** (folder `P3Extra/`, root `P3Extra.lean`; §2g): Lemma 2.1(iii) (Poincaré constants do not increase under ultralimits of rescaled pointed metric spaces), with no named hypothesis; and Theorem 6.14(ii) (`c_2(𝒱(k^n)) ≥ c n` for an absolute `c > 0`, every field of positive characteristic and `n ≥ 2`), relative to `H_EJZ_EL` only. 2 statements, both proved.
+  - **`P3Heis`** (folder `P3Heis/`, root `P3Heis.lean`; §2h): the second assertion of Corollary 6.22 (the integral Heisenberg group `H₃(ℤ)`): growth of degree 4, simple modules of unbounded dimension, and, relative to `H_EJZ_EL` only, an expander family that is not a Hadamard expander. 1 statement, proved.
+  - **`P3AG`** (folder `P3AG/`, root `P3AG.lean`; §2i): Corollary 6.8 (algebraic-geometry codes), relative to `H_RR` and the new named hypothesis `H_GS95` (the Garcia–Stichtenoth tower over `F_64`). 1 statement, proved.
+  - **`P3More`** (folder `P3More/`, root `P3More.lean`; §2j): Proposition 3.7 for every class of Hadamard spaces closed under rescaling and pointed ultralimits, with no named hypothesis (1 statement, proved); and the first inequality of Lemma 7.2(i), `d(x_𝔞, κx_𝔞)² ≥ (ℓ − 3L − c₀ + 2)L(L + 1)` (`P3More.degree_lemma_i_sharp`, with the hypotheses of the record's `degree_lemma_i`, which states only the final bound `ℓL²/4`).
+  - None of the four libraries changes a frozen statement or any file of `PaperIII`, `ThmA`, `P23`, `P3Tripod` or `P3AllPrimes`.
+- **New in version 5 of this record: two new libraries.** Version 5 of the paper changes only Section 6.10, the introduction and the bibliography; the line numbers of the paper cited below are the same in versions 4 and 5.
   - **`P3Tripod`** (folder `P3Tripod/`, root `P3Tripod.lean`; §2e): Section 6.9 (tripod-free targets of low dimension). The Izeki–Nayatani Poincaré bound (8), Lemmas 6.32 and 6.33 and Remark 6.36 are proved; Lemmas 6.30 and 6.31 and Theorem 6.29 are proved relative to premises on spaces of directions, which the statements list; Lemmas 6.34 and 6.35 are proved in part. 9 statements, all proved, with no named hypothesis `H_X` and no extra axiom (the premises on spaces of directions are hypotheses of the statements).
   - **`P3AllPrimes`** (folder `P3AllPrimes/`, root `P3AllPrimes.lean`; §2f): Remark 3.21 (every prime): Theorem 3.13 (A′) over `F_p` for every prime `p`, for `Γ_p = St_12(R_p)` and `G_p`, formalized relative to the results of Douglas and Mghirbi [DM26] as named premises. With the proofs of `H_Helly`, `H_STV`, `H_P2_kernel` and `H_PropT_finiteIndex` in `P23`, the form `P3AllPrimes.rem_allprimes` rests on these premises alone. 7 statements, all proved. The phase and cycle lemmas are proved for every modulus `L`, odd or not, as the Remark asserts.
   - Neither library changes a frozen statement or any file of `PaperIII`, `ThmA` or `P23`.
@@ -99,18 +105,13 @@ This file is the detailed inventory of the Lean formalization of the paper "A re
 - Remark 3.20.
 - Thm 5.3(b) (Alexandrov embedding);
 - Thm 5.10 (Markov type);
-- Cor 6.8 (AG codes / Garcia–Stichtenoth tower);
 - Thm 6.11(a) (characteristic 0: symmetric spaces);
 - Thm 6.13 (bounded-rank Euclidean buildings);
-- Thm 6.14(ii),(iii);
+- Thm 6.14(iii);
 - Prop 3.11 (telescopic dimension);
 - Remark 3.12 (it relies on a preprint and Weak ETH);
 - the second assertion of Cor 6.23 (the Grigorchuk example). Its proof also uses Zelmanov's solution of the restricted Burnside problem for 2-groups, which is not an approved input.
 
-- Lemma 2.1(iii) (ultralimits and finite subsets).
-- Prop 3.7 in general. Only the case of the class 𝒞_n is proved, inside Thm B, relative to the dimension bound of `H_LytchakUltralimit`.
-- The second assertion of Cor 6.22 (the example of the Heisenberg group H₃(ℤ)).
-- The first inequality in Lemma 7.2(i), (ℓ−3L−c₀+2)L(L+1). Its final form d² ≥ ℓL²/4 is proved (`degree_lemma_i`).
 - The claims made in remarks: Remarks 3.6, 3.9, 3.12, 5.6, 5.11, 5.17, 6.15, 6.18, 7.4 and 7.6.
 - The clauses "which is of order log|G_k|" in Cor 6.3 and "which is of order D²" in Thm 6.5 (asymptotic glosses). The bounds themselves, and γ_Had(G_𝔭) = Θ(log²|G_𝔭|) in Thm 6.5, are proved.
 - Definition 5.1 enters as a Lean definition for countable discrete spaces (see §4a), which covers its use in Thm 5.3(c). Questions 5.2, 5.7, 5.8 and 5.12 are not claims.
@@ -251,8 +252,95 @@ Notes.
   Lemma 3.15 over `F_p` (`UnitriP`) uses instead a finiteness argument over the finite ring `F_p` that does not
   depend on the characteristic.
 
+## 2g. The library `P3Extra`: Lemma 2.1(iii) and Theorem 6.14(ii)
+Statements are in `P3Extra/Spec.lean`; the theorems are collected in `P3Extra/Main.lean`, and
+`audit/AxiomsP3Extra.lean` prints their axioms. The library imports `PaperIII` and, for Lubotzky's proposition,
+`P23/Lubotzky.lean`.
+
+| Paper item | main.tex | Lean statement | Lean theorem | File | Premises |
+|---|---|---|---|---|---|
+| Lemma 2.1(iii): `γ(G, lim_ω(X_i, λ_i d_i, x_i)) ≤ sup_i γ(G, X_i)` | 217–220 | `stmt_lem_poincare_basic_iii` | `P3Extra.lem_poincare_basic_iii` | `P3Extra/PoincareUltra.lean` | none |
+| Theorem 6.14(ii): `c_2(𝒱(k^n)) ≥ c n`, `char k > 0`, `n ≥ 2` | 1092 | `stmt_thm_distortion_ii_rel` | `P3Extra.thm_distortion_ii_rel` | `P3Extra/DistExp.lean`, `DistTransport.lean`, `Distortion.lean` | `H_EJZ_EL` |
+
+Notes.
+- Lemma 2.1(iii) uses the record's ultralimit (`Defs/Ultralimit.lean`) and its rescaled spaces
+  (`PaperIII.Sec3.Rescaled`, `Proofs/Sec3/Rescale.lean`, metric divided by `c_i`, so `λ_i = c_i⁻¹`). It is stated
+  for every family of group elements and every ultrafilter; the paper's symmetry and generation conditions are not
+  needed.
+- Theorem 6.14(ii) uses the distortion encoding of Theorem 6.14(i) (`EuclDistortionLE`); "`c_2 ≥ c n`" reads: every
+  `B` admitting embeddings of distortion at most `B + ε` for all `ε > 0` satisfies `c n ≤ B`. The proof follows the
+  paper: property (T) of `EL_3(ℤ[y])` (from `H_EJZ_EL`) and Lubotzky's proposition (`PaperIII.P23.H_Lubotzky_holds`) give
+  one bound on `γ_H` for the graphs of Corollary 6.2 with `n = 3`, for all primes `p` and all `f`; Corollary 6.2
+  (`cor_ff_bound`), the transfer `γ(G, X) ≤ c²·γ_H(G)` for a distortion-`c` embedding into a Hilbert space, and
+  Corollary 4.3(iii), (iv) give the bound, with `c = (72·max(γ_*, 1))^{-1/2}`; for `2 ≤ n ≤ 5` the trivial bound
+  `c_2 ≥ 1` is used. Along the way the library proves that the generators of Corollary 6.2 generate
+  `SL_n(F_p[t]/(f))` (without the hypothesis `H_SuperExp`) and that `F_p[t]` has irreducible polynomials of every
+  degree `D ≥ 1`.
+
+## 2h. The library `P3Heis`: Corollary 6.22, second assertion (the Heisenberg group)
+The statement is in `P3Heis/Spec.lean`; the theorem is in `P3Heis/Main.lean`, and `audit/AxiomsP3Heis.lean` prints
+its axioms. The library imports `PaperIII` and, for Lubotzky's proposition and the first assertion of Corollary 6.22,
+`P23/Lubotzky.lean` and `P23/CorNilpotent.lean`.
+
+| Paper item | main.tex | Lean statement | Lean theorem | Files | Premises |
+|---|---|---|---|---|---|
+| Corollary 6.22, second assertion (`H₃(ℤ)`) | 1239 | `stmt_cor_nilpotent_heis` | `P3Heis.cor_nilpotent_heis` | `P3Heis/Coords.lean`, `Generators.lean`, `Growth.lean`, `Schrodinger.lean`, `SimpleMod.lean`, `HeisOfAux.lean`, `HeisOf.lean`, `Main.lean` | `H_EJZ_EL` (for the expander part only) |
+
+Notes.
+- `H₃(ℤ)` is the subgroup of `SL_3(ℤ)` generated by `x = 1 + E_{12}` and `y = 1 + E_{23}`, with `T = {x^{±1},
+  y^{±1}}`; `R = F_q[H₃(ℤ)]`, `X`, `G_W` (`imageEL`) and `S` (`elemFamily`) are as in the first assertion
+  (`stmt_cor_nilpotent_rel`).
+- The statement has three parts: (a) `HasGrowthDegree T 4` (the record's two-sided growth predicate; proved by a
+  direct count, with `C₁ = 1/8192`, `C₂ = 27`); (b) for every finite field, simple modules of `F_q[H₃(ℤ)]` of
+  arbitrarily large finite dimension (a Schrödinger representation on `K^{ℤ/ℓ}`, for a prime `ℓ ≠ char F` and a finite
+  extension `K` generated by a primitive `ℓ`-th root of unity); (c) relative to `H_EJZ_EL`, for every `n ≥ 3` and
+  **every** sequence of simple modules with dimensions `≥ 2` and unbounded, the graphs `Cay(G_{W_j}, S)` form an expander
+  family that is not a Hadamard expander (for Hadamard spaces in the lowest universe, as in the first assertion).
+- The expander part uses `H_EJZ_EL` for `EL_n(F_q[H₃(ℤ)])` and the record's proof of Lubotzky's proposition; the
+  non-Hadamard part uses the first assertion (`P23.cor_nilpotent_P23`) with `m = 4`.
+
+## 2i. The library `P3AG`: Corollary 6.8 (algebraic-geometry codes)
+The statement and the named hypothesis `H_GS95` are in `P3AG/Spec.lean`; the theorem is in `P3AG/Main.lean`, and
+`audit/AxiomsP3AG.lean` prints its axioms. The library imports `PaperIII`.
+
+| Paper item | main.tex | Lean statement | Lean theorem | Files | Premises |
+|---|---|---|---|---|---|
+| Corollary 6.8 | 1012–1017 | `stmt_cor_AG_rel` | `P3AG.cor_AG_rel` | `P3AG/AGEval.lean`, `AGCodes.lean`, `AGOf.lean`, `Main.lean` | `H_RR`, `H_GS95` |
+
+Notes.
+- `H_GS95` (Garcia–Stichtenoth, Invent. Math. 121 (1995); cited, not quoted) is stated in the form the proof uses:
+  for every field `F` with 64 elements and every `M`, a global function field over `F` with constant field `F`,
+  `N ≥ M`, `N + 1` distinct places of degree 1 and `6·genus ≤ N`. The tower over `F_64` has `N/g → 7`, which implies it.
+- "Codes `V_n^⊥ ⊆ F_2^n`, `n → ∞`, of rate at least `2/63 − o(1)`" is encoded as: for every `ε > 0` and every `M`
+  there are `n ≥ M` and `V ⊆ F_2^n` with rate of `V^⊥` at least `2/63 − ε`; this is equivalent to the
+  sequence form (choose `ε = 1/k` and increasing `M`). Relative distance, `γ_H(F_2^n/V)` and `γ_Had(F_2^n/V)` are encoded as in Lemma 6.6 and
+  Proposition 6.10.
+- The proof follows the paper: evaluation at the degree-1 places (the residue field of such a place is `F`), the
+  codes `C_L(P_1 + ⋯ + P_N, aP_0)` and `C_L(P_1 + ⋯ + P_N, 2aP_0)` with `a = ⌊N/4⌋`, the zero count from `H_RR`
+  (a nonzero function in `L(kP_0)` vanishes at no more than `k` of the `P_i`), Lemma 6.6 with `r = 6` and a reindexing
+  `Fin N × F^× ≃ Fin (63N)`, and Theorem 6.7 with `C_1 = C_2`.
+
+## 2j. The library `P3More`: Proposition 3.7 in general and the first inequality of Lemma 7.2(i)
+The statement of Proposition 3.7 is in `P3More/Spec.lean`; the theorems are in `P3More/Prop37Gen.lean` and
+`P3More/DegreeSharp.lean`, and `audit/AxiomsP3More.lean` prints their axioms. The library imports `PaperIII`.
+
+| Paper item | main.tex | Lean statement | Lean theorem | File | Premises |
+|---|---|---|---|---|---|
+| Proposition 3.7, every class of Hadamard spaces closed under rescaling and pointed ultralimits | 355–361 | `stmt_prop_uniform_gen` | `P3More.prop_uniform_gen` | `P3More/Prop37Gen.lean` | none |
+| Lemma 7.2(i), first inequality `(ℓ − 3L − c₀ + 2)L(L + 1)` | 1602–1606 | (theorem statement) | `P3More.degree_lemma_i_sharp` | `P3More/DegreeSharp.lean` | `H_RR` (as `degree_lemma_i`) |
+
+Notes.
+- The class `𝒞` is a predicate on metric spaces in one universe, contained in the Hadamard spaces, closed under
+  `Rescaled Y c` for every `c > 0` and under the record's pointed ultralimits for one fixed nonprincipal ultrafilter (the
+  paper fixes one); fixed points are required on nonempty members, and `δ(y)² = ∑_{s ∈ S} d(y, s y)²` as in the
+  record. The class of all Hadamard spaces satisfies the closure hypotheses; with Lytchak's dimension bound, the
+  class `𝒞_n` does, and the statement then gives the record's `Sec3.prop_uniform`. The proof is the record's proof of
+  that case, with the closure hypotheses in place of the dimension bound and of the Hadamard facts for the ultralimit.
+- `degree_lemma_i_sharp` has exactly the hypotheses of `PaperIII.AuxFFProof.degree_lemma_i` and implies its
+  conclusion; its proof is the record's argument stopped before the final estimate.
+
 ## 3. Named hypotheses: the published theorems used as inputs
-Each is a `def H_X : Prop` in `PaperIII/Hypotheses/`, whose docstring gives the citation and quotes the source statement. The exceptions: the Riemann–Roch dimension counts (`H_RR`, which also contains the finiteness of zeros and poles and the product formula) and the Bass–Guivarc'h growth estimate are cited but not quoted, and in `H_LatticeT` Harder69 and Margulis91 are cited for the lattice property without quotation, next to the quoted BP89 §0.6. Faithfulness was audited in the statement audit and in a separate degenerate-case sweep. **None is an axiom.** A result that uses one takes it as an explicit argument. Each is stated in the form in which the paper uses it. Where that form is a special case or a combination of the quoted statements, as for property (T) of 𝒢(O_S), super-expansion, or Lubotzky's proposition combined with the discrete Cheeger inequality, the step from the sources to the Lean proposition is checked by hand, not in Lean (for `H_Lubotzky` this no longer matters: the Lean proposition itself is proved, §2d).
+Each is a `def H_X : Prop` in `PaperIII/Hypotheses/` (the named hypotheses of the libraries `P3AllPrimes` and `P3AG` are in their own `Spec.lean` files, §2f and §2i), whose docstring gives the citation and quotes the source statement. The exceptions: the Riemann–Roch dimension counts (`H_RR`, which also contains the finiteness of zeros and poles and the product formula), the Bass–Guivarc'h growth estimate and the Garcia–Stichtenoth tower (`H_GS95`) are cited but not quoted, and in `H_LatticeT` Harder69 and Margulis91 are cited for the lattice property without quotation, next to the quoted BP89 §0.6. Faithfulness was audited in the statement audit and in a separate degenerate-case sweep. **None is an axiom.** A result that uses one takes it as an explicit argument. Each is stated in the form in which the paper uses it. Where that form is a special case or a combination of the quoted statements, as for property (T) of 𝒢(O_S), super-expansion, or Lubotzky's proposition combined with the discrete Cheeger inequality, the step from the sources to the Lean proposition is checked by hand, not in Lean (for `H_Lubotzky` this no longer matters: the Lean proposition itself is proved, §2d).
 
 "Used" means the hypothesis occurs in the proof term and is used as in the paper. "Unused" means it is an argument of the frozen statement but does not occur in the proof term; for the Cor 6.2 expansion and Cor 7.5 this was machine-checked by the final proof audit.
 
@@ -272,11 +360,12 @@ Each is a `def H_X : Prop` in `PaperIII/Hypotheses/`, whose docstring gives the 
 | ~~`H_Helly`~~ | the paper's Lemma 3.3, which the paper deduces from the topological Helly theorem of Kleiner and Caprace–Lytchak | **PROVED in Lean: `PaperIII.P23.H_Helly_holds`** (every universe), by a new proof through a cubical Sperner lemma (§5), not by the paper's argument. Still used by the package proofs of Thms A, B, C (as `H_GS`) and of Thm 3.13 and Cor 3.19 (B′, C′), through `Sec3.fixedPointProperty_of_ii`; forms without it in §2d. | – |
 | `H_LytchakUltralimit` | Lytchak05 Lemma 11.1, as quoted in CL10 §2.1 | Thm B(i), through Prop 3.7 for 𝒞_n. The proof uses **only its dimension bound**; the CAT(0) of the ultralimit comes from the proved `Sec3.ultralimit_isCAT0`. §3.8: Cor 3.19 (B′), through `thmB_gen`, in the same way. | – |
 | ~~`H_MimuraSako`~~ | Mimura–Sako | **PROVED in Lean: `PaperIII.P23.H_MimuraSako_holds`** (every universe). Still used by the package proofs of Cor C (first clause) and Cor 3.19 (C′), through `corC_gen`; forms without it in §2d. | – |
-| `H_EJZ_EL` | EJZ10 Thm 1.1: (T) for EL_n(R), n ≥ 3, R finitely generated | expansion parts of Cors 6.3, 6.21 | Cor 6.2 expansion; Cor 7.5 |
+| `H_EJZ_EL` | EJZ10 Thm 1.1: (T) for EL_n(R), n ≥ 3, R finitely generated | expansion parts of Cors 6.3, 6.21; Thm 6.14(ii) (`P3Extra`, §2g); Cor 6.22, second assertion (`P3Heis`, §2h) | Cor 6.2 expansion; Cor 7.5 |
 | ~~`H_Lubotzky`~~ | Lubotzky94 Prop 3.3.1: (T) implies expanders | **PROVED in Lean: `PaperIII.P23.H_Lubotzky_holds`** (the spectral form directly; Cheeger's inequality is not needed). Still used by the package proofs of the expansion parts of Cors 6.3, 6.21, Thm 6.5 and Cor 3.19 (`corQd_rel`); forms without it in §2d. | Cor 6.2 expansion; Cor 7.5 |
 | `H_SuperExp` | de la Salle19 Thm 1.4 + Lafforgue08 | Cor 6.2 expansion (expansion and super-expansion); Cor 7.5 (super-expansion, and the expander clause for the diameter bound) | – |
 | `H_LatticeT` | (T) for the lattices 𝒢(O_S): lattice property from Harder69 and Margulis91 Ch. I (cited, not quoted) and BP89 §0.6 (quoted); (T) from BHV08 Thms 1.4.15, 1.5.3, 1.7.1 and Prop 1.7.8 (quoted) | Thm 6.5 | – |
-| `H_RR` | Riemann–Roch dimension counts, with the finiteness of zeros and poles and the product formula (Stichtenoth; cited, not quoted) | Thm 6.5; Thm 7.1, including Lemmas 7.2 and 7.3 | – |
+| `H_RR` | Riemann–Roch dimension counts, with the finiteness of zeros and poles and the product formula (Stichtenoth; cited, not quoted) | Thm 6.5; Thm 7.1, including Lemmas 7.2 and 7.3; Cor 6.8 (`P3AG`, §2i) | – |
+| `H_GS95` (in `P3AG/Spec.lean`) | Garcia–Stichtenoth tower over `F_64` (Invent. Math. 121 (1995); cited, not quoted) | Cor 6.8 (`P3AG`, §2i) | – |
 | `H_LMR00` | Lubotzky–Mozes–Raghunathan | Cor 7.5 (the √s rate) | – |
 | `H_BassGuivarch` | Bass–Guivarc'h growth | – (not proved; no longer needed: `P23.cor_nilpotent_P23` is Cor 6.22 without it) | Cor 6.22: the statement already assumes the growth degree |
 | `H_Grigorchuk`, `H_GromovKondo` | Grigorchuk; Gromov–Kondo / Mendel–Naor cones | not referenced by any statement or proof | – |
@@ -503,7 +592,7 @@ The final proof audit listed 18 inaccuracies (A1–A18) in the draft of this inv
 
 ## 7. Trust base, checks and audits
 - **Toolchain:** Lean 4 v4.35.0 and Mathlib v4.35.0, pinned in `lean-toolchain` and `lake-manifest.json`.
-- **How this release was checked:** every module (`PaperIII`, `ThmA`, `P23`, `P3Tripod`, `P3AllPrimes`) was compiled from source with `lean`
+- **How this release was checked:** every module (`PaperIII`, `ThmA`, `P23`, `P3Tripod`, `P3AllPrimes`, `P3Extra`, `P3Heis`, `P3AG`, `P3More`) was compiled from source with `lean`
   in dependency order into an empty build directory, with the lakefile's options and the pinned Mathlib, and the
   checker's steps 1, 2, 2b, 4, 5 and 6 below were run on the result; `lake` itself was not run for this release
   (a full clean `lake build` and `audit/check_all.sh` were last run on the version of 2026-12-14).
@@ -519,5 +608,9 @@ The final proof audit listed 18 inaccuracies (A1–A18) in the draft of this inv
 - **Library `P23`.** Three successive independent audits (together covering statement faithfulness, literal identity of the discharged hypotheses with the package's, vacuity and degeneracy of the proofs, axioms, and the text of this inventory before its merge) found no problem in the Lean code or the mathematics; their wording corrections are applied. After them, one docstring line of `P23/Unconditional.lean` and one of `P23/STV.lean` were reworded; no Lean code changed. A further fresh check of this merged inventory against the code found no problem in the code, the checksums or the checker; its wording corrections are applied. The step 2b listing shows the three instances of `P23/Lubotzky.lean` on its own type `E0T` (§5). These audits predate the `H_Helly` part (`P23/Helly/`, `P23/HellyMain.lean`, `P23/UnconditionalHelly.lean`). A separate fresh audit of that part (literal identity of `H_Helly_holds` with the package's `H_Helly`, soundness and non-vacuity of the cubical Sperner lemma and of the proof, the 8 restatements, axioms, and this inventory) found no problem in the Lean code or the mathematics; its corrections to this text are applied. The step 2b listing also shows the two decidability instances of `P23/Helly/Kuhn.lean` on its internal predicates. Separate fresh audits of the `H_EJZ` part (`P23/EJZ/`, `P23/EJZMain.lean`, `P23/UnconditionalEJZ.lean`) and of the `H_GS` part (`P23/GS/`, `P23/GSMain.lean`, `P23/UnconditionalGS.lean`, with `thmA_holds` and `corC_holds`, proved without named hypotheses) found no problem in the Lean code or the mathematics; the `H_GS` audit included a kernel re-check of all `PaperIII`, `ThmA` and `P23` constants behind `thmA_holds` and `corC_holds` (Mathlib itself was not re-checked); their corrections to this text are applied. The step 2b listing also shows the four instances `Mul`, `One`, `Inv`, `Group` of `P23/GS/Fox.lean` on its own auxiliary type `Fox.Cr` (the semidirect product used to build the Fox derivatives).
 - **Proofs.** They were audited for vacuity, i.e. whether a proof closes only through an encoding degeneracy: three independent proof audits (30, 29 and 39 theorems) of the version 2 theorems. No verdict was WEAK-ENCODING or VACUOUS. For §3.8, the faithfulness audit of the 13 statements found that none is vacuous and that no named hypothesis implies the conclusion.
 - **Libraries `P3Tripod` and `P3AllPrimes`.** `audit/AxiomsP3Tripod.lean` and `audit/AxiomsP3AllPrimes.lean` print the axioms of their 9 and 7 main theorems (all `propext`, `Classical.choice`, `Quot.sound`) and check, by `example`, that each theorem has exactly its statement as type. Each library's statements were audited for faithfulness by a fresh audit, including non-vacuity probes in Lean (for Theorem 6.29, the plane satisfies all hypotheses of (a) and (b)); for `P3Tripod` the audit led to the support-only constraints in `dInv` and `inDeltaMu` and to the present docstrings, which were re-audited. A fresh proof audit of both libraries (builds, axioms, composition of the main theorems, the `P23` discharges, absence of encoding degeneracies, released files unchanged) found no problem in the Lean code; its documentation corrections are applied. `audit/check_all.sh` does not cover these two libraries: their forbidden-token scan was run separately, and the two axiom files check their theorems. `P3AllPrimes/UnitriP.lean` switches off the style linter `linter.unusedSectionVars`, as the files of `Proofs/Aprime/` do.
+- **Library `P3Extra`.** `audit/AxiomsP3Extra.lean` prints the axioms of its 2 theorems (`propext`, `Classical.choice`, `Quot.sound`) and checks their types by `example`. A fresh statement audit found both statements faithful (with Lean probes for non-triviality of both sides of Lemma 2.1(iii) and for the distortion encoding of Theorem 6.14(ii)); a fresh proof audit of the library found no problem in the Lean code, and its documentation correction is applied. `audit/check_all.sh` does not cover this library; its forbidden-token scan was run separately.
+- **Library `P3Heis`.** `audit/AxiomsP3Heis.lean` prints the axioms of its theorem (`propext`, `Classical.choice`, `Quot.sound`) and checks its type by `example`. A fresh statement audit found the statement faithful after one change (part (c) quantifies over every sequence of simple modules, as the paper and the parallel Corollary 6.21 do); a fresh proof audit of the library found no problem in the Lean code, and its documentation corrections are applied. `audit/check_all.sh` does not cover this library; its forbidden-token scan was run separately.
+- **Library `P3AG`.** `audit/AxiomsP3AG.lean` prints the axioms of its theorem (`propext`, `Classical.choice`, `Quot.sound`) and checks its type by `example`. A fresh statement audit found the statement and `H_GS95` faithful (with Lean probes for the sequence encoding and for the degenerate codes); a fresh proof audit of the library found no problem in the Lean code, and its documentation correction is applied. `audit/check_all.sh` does not cover this library; its forbidden-token scan was run separately.
+- **Library `P3More`.** `audit/AxiomsP3More.lean` prints the axioms of its two theorems (`propext`, `Classical.choice`, `Quot.sound`) and checks the type of the first by `example`. A fresh statement audit found both faithful after one strengthening (closure under ultralimits for one ultrafilter, as in the paper); a fresh proof audit of the library found no problem. `audit/check_all.sh` does not cover this library; its forbidden-token scan was run separately.
 
-**Status:** 93 of the 94 statements are proved. The one not proved is the form of Theorem B *without named hypotheses*, which rests on Lytchak's dimension bound for ultralimits; it is proved relative to that bound alone (§2d). Nine named hypotheses are proved (`H_VB`, and the eight of `P23`); with them, the library `P23` proves 19 of the frozen statements with fewer named hypotheses, Theorem A and Corollary C among them with none (§2d). The libraries `P3Tripod` (Section 6.9, §2e) and `P3AllPrimes` (Remark 3.21, §2f) prove all of their 9 and 7 statements.
+**Status:** 93 of the 94 statements are proved. The one not proved is the form of Theorem B *without named hypotheses*, which rests on Lytchak's dimension bound for ultralimits; it is proved relative to that bound alone (§2d). Nine named hypotheses are proved (`H_VB`, and the eight of `P23`); with them, the library `P23` proves 19 of the frozen statements with fewer named hypotheses, Theorem A and Corollary C among them with none (§2d). The libraries `P3Tripod` (Section 6.9, §2e), `P3AllPrimes` (Remark 3.21, §2f), `P3Extra` (Lemma 2.1(iii), Theorem 6.14(ii), §2g), `P3Heis` (Corollary 6.22, second assertion, §2h), `P3AG` (Corollary 6.8, §2i) and `P3More` (Proposition 3.7 in general, §2j) prove all of their 9, 7, 2, 1, 1 and 1 statements; `P3More` also proves the first inequality of Lemma 7.2(i).
